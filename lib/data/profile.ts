@@ -22,9 +22,8 @@ export const profile = {
   phone: "+91 90549 26547",
   phoneHref: "tel:+919054926547",
   socials: [
-    { label: "LinkedIn", href: "#", handle: "/in/sahil-jadwani", hint: "Connect professionally" },
-    { label: "Behance", href: "#", handle: "/sahiljadwani", hint: "Full visual case studies" },
-    { label: "Dribbble", href: "#", handle: "/sahiljadwani", hint: "UI shots & explorations" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/sahil-jadwani/", handle: "/in/sahil-jadwani", hint: "Connect professionally" },
+    { label: "Behance", href: "https://www.behance.net/sahiljadwani", handle: "/sahiljadwani", hint: "Full visual case studies" },
     { label: "Instagram", href: "#", handle: "@sahil.designs", hint: "Studio process & experiments" },
   ],
   aboutIntro: [
