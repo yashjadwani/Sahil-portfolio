@@ -4,7 +4,6 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import type { Project } from "@/lib/data/projects";
 import { staggerContainer, staggerItem, fadeInUp } from "@/lib/animations";
-import ProjectVisualPreview from "@/components/ui/ProjectVisualPreview";
 import RevealImage from "@/components/ui/RevealImage";
 
 interface Props {
@@ -62,6 +61,7 @@ export default function CaseStudyLayout({ project, nextProject, prevProject }: P
   const cs = project.caseStudy;
   const [activeId, setActiveId] = useState("overview");
   const hasPhoto = Boolean(project.coverImage);
+  const previewShot = project.galleryImages?.[0];
   const [stageMode, setStageMode] = useState<"visual" | "interactive">(
     hasPhoto ? "visual" : "interactive"
   );
@@ -189,16 +189,22 @@ export default function CaseStudyLayout({ project, nextProject, prevProject }: P
               </div>
 
               <div className="my-4 aspect-video max-h-[380px] w-full rounded-xl overflow-hidden border border-line bg-canvas">
-                {stageMode === "visual" && project.coverImage ? (
+                {stageMode === "visual" || !previewShot ? (
                   <RevealImage
-                    src={project.coverImage}
+                    src={project.coverImage ?? ""}
                     alt={project.title}
                     priority
                     parallax={false}
                     className="w-full h-full"
                   />
                 ) : (
-                  <ProjectVisualPreview type={project.previewType} />
+                  <RevealImage
+                    src={previewShot.src}
+                    alt={`${project.title} — ${previewShot.caption}`}
+                    priority
+                    parallax={false}
+                    className="w-full h-full"
+                  />
                 )}
               </div>
 
@@ -498,26 +504,40 @@ export default function CaseStudyLayout({ project, nextProject, prevProject }: P
                 <SectionLabel label="10 / Visual System" />
                 <SectionHeading main="Visual" accent="Design System" />
 
+                {/* Project Visual System Specimen */}
+                {cs.visualSystem.specimenImage && (
+                  <figure className="mb-8 rounded-2xl border border-line bg-surface overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.5)]">
+                    <RevealImage
+                      src={cs.visualSystem.specimenImage}
+                      alt={`${project.title} visual design system — colour tokens, typography and components`}
+                      parallax={false}
+                      className="w-full aspect-[1600/1040]"
+                    />
+                  </figure>
+                )}
+
                 {/* Project Color Swatches */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-                  {cs.visualSystem.swatches.map((sw) => (
-                    <div
-                      key={sw.name}
-                      className="rounded-xl border border-line bg-surface p-3 flex items-center gap-3"
-                    >
-                      <span
-                        className="w-8 h-8 rounded-lg border border-line flex-shrink-0"
-                        style={{ backgroundColor: sw.hex }}
-                      />
-                      <div className="min-w-0">
-                        <p className="text-xs font-display font-semibold text-ink truncate">
-                          {sw.name}
-                        </p>
-                        <p className="text-[10px] font-mono text-muted uppercase">{sw.hex}</p>
+                {!cs.visualSystem.specimenImage && (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                    {cs.visualSystem.swatches.map((sw) => (
+                      <div
+                        key={sw.name}
+                        className="rounded-xl border border-line bg-surface p-3 flex items-center gap-3"
+                      >
+                        <span
+                          className="w-8 h-8 rounded-lg border border-line flex-shrink-0"
+                          style={{ backgroundColor: sw.hex }}
+                        />
+                        <div className="min-w-0">
+                          <p className="text-xs font-display font-semibold text-ink truncate">
+                            {sw.name}
+                          </p>
+                          <p className="text-[10px] font-mono text-muted uppercase">{sw.hex}</p>
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {[

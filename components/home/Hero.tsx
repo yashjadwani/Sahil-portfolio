@@ -3,54 +3,9 @@ import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { Download } from "lucide-react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Torus } from "@react-three/drei";
-import * as THREE from "three";
 import { fadeInUp, wordReveal } from "@/lib/animations";
 import Magnetic from "@/components/ui/Magnetic";
 import { profile } from "@/lib/data/profile";
-
-// ─── Subtle 3D Orbital Ring Behind Portrait ───────────────
-function AmbientOrbitalRing({ wireframe }: { wireframe: boolean }) {
-  const ringRef = useRef<THREE.Mesh>(null);
-  const materialRef = useRef<THREE.MeshStandardMaterial>(null);
-
-  // The ring is painted from the same token as the rest of the page, read once
-  // on mount. Doing it imperatively keeps the palette single-source without a
-  // state round-trip.
-  useEffect(() => {
-    const material = materialRef.current;
-    if (!material) return;
-    const accent = getComputedStyle(document.documentElement)
-      .getPropertyValue("--color-accent")
-      .trim();
-    if (!accent) return;
-    material.color.setStyle(accent);
-    material.emissive.setStyle(accent);
-    material.opacity = 0.45;
-  }, []);
-
-  useFrame(({ clock, mouse }) => {
-    if (!ringRef.current) return;
-    const t = clock.getElapsedTime();
-    ringRef.current.rotation.x = 0.6 + Math.sin(t * 0.4) * 0.15 + mouse.y * 0.15;
-    ringRef.current.rotation.y = t * 0.25 + mouse.x * 0.2;
-  });
-
-  return (
-    <Float speed={1.6} rotationIntensity={0.25} floatIntensity={0.35}>
-      <Torus ref={ringRef} args={[1.95, 0.025, 16, 100]}>
-        <meshStandardMaterial
-          ref={materialRef}
-          emissiveIntensity={0.45}
-          wireframe={wireframe}
-          transparent
-          opacity={0}
-        />
-      </Torus>
-    </Float>
-  );
-}
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -223,18 +178,6 @@ export default function Hero() {
               data-cursor-label="DESIGNER"
               className="relative h-[370px] sm:h-[450px] lg:h-[520px] w-full rounded-3xl border border-line bg-surface overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.7)]"
             >
-              {/* Subtle Ambient 3D Particle & Orbital Canvas */}
-              <div className="absolute inset-0 z-0 pointer-events-none opacity-80">
-                <Canvas
-                  camera={{ position: [0, 0, 4.4], fov: 45 }}
-                  gl={{ antialias: true, alpha: true }}
-                  style={{ background: "transparent" }}
-                >
-                  <ambientLight intensity={0.4} />
-                  <AmbientOrbitalRing wireframe={showGuides} />
-                </Canvas>
-              </div>
-
               {/* Character Portrait */}
               <img
                 src={profile.portraitImage}

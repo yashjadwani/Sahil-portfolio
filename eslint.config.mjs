@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Snapshot of an older project copy; not part of the build.
+    "new-files/**",
   ]),
 ]);
 

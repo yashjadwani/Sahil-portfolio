@@ -9,7 +9,6 @@ import {
   ProjectCategory,
 } from "@/lib/data/projects";
 import type { Project } from "@/lib/data/projects";
-import ProjectVisualPreview from "@/components/ui/ProjectVisualPreview";
 
 const categories: ProjectCategory[] = ["All", ...projectCategories];
 
@@ -221,16 +220,14 @@ function DisciplineSection({
 }
 
 function CoverArtwork({ project }: { project: Project }) {
-  if (project.coverImage) {
-    return (
-      <img
-        src={project.coverImage}
-        alt={project.title}
-        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-      />
-    );
-  }
-  return <ProjectVisualPreview type={project.previewType} />;
+  if (!project.coverImage) return null;
+  return (
+    <img
+      src={project.coverImage}
+      alt={project.title}
+      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+    />
+  );
 }
 
 function StaggeredCaseCard({
@@ -406,14 +403,12 @@ function LogoGalleryItem({
       className={`group ${isMiddleLifted ? "md:-mt-4" : "md:mt-4"}`}
     >
       <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-canvas transition-shadow duration-500 group-hover:shadow-[0_20px_50px_color-mix(in_srgb,var(--color-accent)_12%,transparent)]">
-        {project.coverImage ? (
+        {project.coverImage && (
           <img
             src={project.coverImage}
             alt={project.title}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
           />
-        ) : (
-          <ProjectVisualPreview type={project.previewType} logoOnly />
         )}
       </div>
 

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1040" width="1600" height="1040" fill="none">
+  <defs>
+    <radialGradient id="dsGlowA" cx="20%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#E63946" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dsGlowB" cx="85%" cy="85%" r="55%">
+      <stop offset="0%" stop-color="#FFE4E8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dsGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#1b1b1b"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="1040" fill="#0a0a0a"/>
+  <rect width="1600" height="1040" fill="url(#dsGrid)"/>
+  <rect width="1600" height="1040" fill="url(#dsGlowA)"/>
+  <rect width="1600" height="1040" fill="url(#dsGlowB)"/>
+
+  <!-- Header -->
+  <text x="80" y="64" fill="#E63946" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="3">VISUAL DESIGN SYSTEM · RED &amp; WHITE DIRECTION</text>
+  <text x="80" y="108" fill="#f0ede8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="36" font-weight="800" letter-spacing="-0.5">Food Delivery Application — Style Guide &amp; Tokens</text>
+  <line x1="80" y1="132" x2="1520" y2="132" stroke="#1e1e1e"/>
+
+  <!-- Section 01: Color Palette -->
+  <text x="80" y="168" fill="#E63946" font-family="ui-monospace, monospace" font-size="13" font-weight="700" letter-spacing="2">01 / COLOR SYSTEM</text>
+  
+      <text x="80" y="200" fill="#888888" font-family="ui-monospace, Consolas, monospace" font-size="12" letter-spacing="2">PRIMARY BRAND &amp; SURFACE TOKENS</text>
+      
+        <g transform="translate(80, 218)">
+          <rect width="349" height="100" rx="14" fill="#121212" stroke="#222222"/>
+          <rect x="8" y="8" width="333" height="48" rx="9" fill="#E63946" stroke="#2d2d2d"/>
+          <text x="16" y="38" fill="#f5f5f5" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">#E63946</text>
+          <text x="12" y="76" fill="#f0ede8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">Primary Red</text>
+          <text x="12" y="92" fill="#666666" font-family="ui-monospace, monospace" font-size="10">#E63946</text>
+        </g>
+        <g transform="translate(443, 218)">
+          <rect width="349" height="100" rx="14" fill="#121212" stroke="#222222"/>
+          <rect x="8" y="8" width="333" height="48" rx="9" fill="#FFFFFF" stroke="#2d2d2d"/>
+          <text x="16" y="38" fill="#0a0a0a" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">#FFFFFF</text>
+          <text x="12" y="76" fill="#f0ede8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">Clean White</text>
+          <text x="12" y="92" fill="#666666" font-family="ui-monospace, monospace" font-size="10">#FFFFFF</text>
+        </g>
+        <g transform="translate(806, 218)">
+          <rect width="349" height="100" rx="14" fill="#121212" stroke="#222222"/>
+          <rect x="8" y="8" width="333" height="48" rx="9" fill="#1A1A1A" stroke="#2d2d2d"/>
+          <text x="16" y="38" fill="#f5f5f5" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">#1A1A1A</text>
+          <text x="12" y="76" fill="#f0ede8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">Dark Typography</text>
+          <text x="12" y="92" fill="#666666" font-family="ui-monospace, monospace" font-size="10">#1A1A1A</text>
+        </g>
+        <g transform="translate(1169, 218)">
+          <rect width="349" height="100" rx="14" fill="#121212" stroke="#222222"/>
+          <rect x="8" y="8" width="333" height="48" rx="9" fill="#FFE4E8" stroke="#2d2d2d"/>
+          <text x="16" y="38" fill="#0a0a0a" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">#FFE4E8</text>
+          <text x="12" y="76" fill="#f0ede8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">Soft Pink Accent</text>
+          <text x="12" y="92" fill="#666666" font-family="ui-monospace, monospace" font-size="10">#FFE4E8</text>
+        </g>
+    
+  
+
+  <!-- Section 02: Typography & Section 03: UI Components Split -->
+  <g transform="translate(80, 376)">
+    <!-- Left Half: Typography System -->
+    <text x="0" y="0" fill="#E63946" font-family="ui-monospace, monospace" font-size="13" font-weight="700" letter-spacing="2">02 / TYPOGRAPHY SYSTEM</text>
+    <rect x="0" y="20" width="700" height="604" rx="20" fill="#101010" stroke="#222222"/>
+
+    <!-- Font Card 1 -->
+    <rect x="24" y="44" width="314" height="196" rx="14" fill="#151515" stroke="#262626"/>
+    <text x="44" y="76" fill="#E63946" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.5">PRIMARY TYPEFACE</text>
+    <text x="44" y="148" fill="#f0ede8" font-family="Montserrat, system-ui, sans-serif" font-size="64" font-weight="800">Aa</text>
+    <text x="150" y="128" fill="#f0ede8" font-family="Montserrat, system-ui, sans-serif" font-size="22" font-weight="700">Montserrat</text>
+    <text x="150" y="152" fill="#888888" font-family="ui-monospace, monospace" font-size="11">Bold · SemiBold · 600–800</text>
+    <text x="44" y="190" fill="#aaaaaa" font-family="Montserrat, system-ui, sans-serif" font-size="13">Headings &amp; Section Titles</text>
+    <text x="44" y="218" fill="#666666" font-family="ui-monospace, monospace" font-size="12">ABCDEFGHIJKLM 0123456789</text>
+
+    <!-- Font Card 2 -->
+    <rect x="362" y="44" width="314" height="196" rx="14" fill="#151515" stroke="#262626"/>
+    <text x="382" y="76" fill="#9DB2CE" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.5">SECONDARY TYPEFACE</text>
+    <text x="382" y="148" fill="#f0ede8" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="64" font-weight="400">Aa</text>
+    <text x="488" y="128" fill="#f0ede8" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="22" font-weight="600">Plus Jakarta Sans</text>
+    <text x="488" y="152" fill="#888888" font-family="ui-monospace, monospace" font-size="11">Regular · Medium · 400–500</text>
+    <text x="382" y="190" fill="#aaaaaa" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13">Food Labels &amp; Descriptions</text>
+    <text x="382" y="218" fill="#666666" font-family="ui-monospace, monospace" font-size="12">abcdefghijklm 0123456789</text>
+
+    <!-- Scale Hierarchy Specimen -->
+    <line x1="24" y1="264" x2="676" y2="264" stroke="#202020"/>
+    <text x="24" y="294" fill="#666666" font-family="ui-monospace, monospace" font-size="11">H1 DISPLAY · 40PX BOLD</text>
+    <text x="24" y="334" fill="#f0ede8" font-family="Montserrat, system-ui, sans-serif" font-size="28" font-weight="800">Headline Clarity &amp; Hierarchy</text>
+    <text x="24" y="366" fill="#666666" font-family="ui-monospace, monospace" font-size="11">H2 SUBHEADING · 20PX · BODY COPY · 15PX</text>
+    <text x="24" y="396" fill="#aaaaaa" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="15">Balanced spacing and typographic rhythm for scannable screens.</text>
+
+    <!-- Right Half: UI Components Kit -->
+    <g transform="translate(740, 0)">
+      <text x="0" y="0" fill="#E63946" font-family="ui-monospace, monospace" font-size="13" font-weight="700" letter-spacing="2">03 / UI COMPONENT KIT</text>
+      <rect x="0" y="20" width="700" height="604" rx="20" fill="#101010" stroke="#222222"/>
+      <g transform="translate(26, 44)">
+        
+      <rect x="0" y="0" width="220" height="46" rx="23" fill="#E63946"/>
+      <text x="34" y="28" fill="#0a0a0a" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Add to Basket +</text>
+      <rect x="240" y="6" width="140" height="34" rx="17" fill="#181818" stroke="#FFE4E8"/>
+      <text x="268" y="28" fill="#f0ede8" font-family="ui-monospace, monospace" font-size="11">Red &amp; White UI</text>
+      <rect x="0" y="76" width="648" height="170" rx="16" fill="#161616" stroke="#262626"/>
+      <text x="24" y="114" fill="#E63946" font-family="ui-monospace, monospace" font-size="11">CORE SURFACE COMPONENT</text>
+      <text x="24" y="154" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Restaurant &amp; Menu Card</text>
+      <text x="24" y="188" fill="#888888" font-family="system-ui, sans-serif" font-size="14">Modular card anatomy preserving visual hierarchy and touch states.</text>
+      <rect x="24" y="210" width="160" height="12" rx="6" fill="#252525"/>
+      <rect x="0" y="274" width="648" height="90" rx="16" fill="#141414" stroke="#242424"/>
+      <circle cx="42" cy="319" r="18" fill="#FFE4E8"/>
+      <text x="78" y="314" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Explore · Cart · History · Profile</text>
+      <text x="78" y="336" fill="#888888" font-family="ui-monospace, monospace" font-size="11">RESPONSIVE NAVIGATION &amp; ACTION BAR</text>
+    
+      </g>
+    </g>
+  </g>
+</svg>

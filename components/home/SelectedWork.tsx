@@ -6,7 +6,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { getFeaturedProjects, projects } from "@/lib/data/projects";
-import ProjectVisualPreview from "@/components/ui/ProjectVisualPreview";
 import SplitText from "@/components/ui/SplitText";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import Magnetic from "@/components/ui/Magnetic";
@@ -99,14 +98,12 @@ export default function SelectedWork() {
                     className="group h-full rounded-2xl border border-line bg-surface hover:border-line-strong p-6 transition-colors duration-300"
                   >
                     <div className="h-[270px] xl:h-[300px] rounded-xl overflow-hidden border border-line bg-canvas mb-6">
-                      {project.coverImage ? (
+                      {project.coverImage && (
                         <img
                           src={project.coverImage}
                           alt={project.title}
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                         />
-                      ) : (
-                        <ProjectVisualPreview type={project.previewType} />
                       )}
                     </div>
 
@@ -188,14 +185,12 @@ export default function SelectedWork() {
               <Link href={`/work/${project.slug}`} className="block">
                 <div className="group rounded-2xl border border-line bg-surface hover:border-line-strong p-4 sm:p-5 space-y-4 transition-colors">
                   <div className="h-48 sm:h-52 rounded-xl overflow-hidden border border-line bg-canvas">
-                    {project.coverImage ? (
+                    {project.coverImage && (
                       <img
                         src={project.coverImage}
                         alt={project.title}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
-                    ) : (
-                      <ProjectVisualPreview type={project.previewType} compact />
                     )}
                   </div>
                   <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-muted">
