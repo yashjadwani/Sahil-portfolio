@@ -24,7 +24,7 @@ export const profile = {
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/sahil-jadwani/", handle: "/in/sahil-jadwani", hint: "Connect professionally" },
     { label: "Behance", href: "https://www.behance.net/sahiljadwani", handle: "/sahiljadwani", hint: "Full visual case studies" },
-    { label: "Instagram", href: "#", handle: "@sahil.designs", hint: "Studio process & experiments" },
+    { label: "Instagram", href: "https://www.instagram.com/mr_.jadwani", handle: "@sahil.designs", hint: "Studio process & experiments" },
   ],
   aboutIntro: [
     "I'm Sahil Harish Jadwani — a Product Designer and UI/UX Designer based in Vadodara, Gujarat with 2.5+ years of experience crafting intuitive web and mobile experiences for SaaS platforms, dashboards, and digital applications.",
