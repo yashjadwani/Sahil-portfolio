@@ -42,3 +42,6 @@ next-env.d.ts
 
 # agent working memory
 .agent-memory/
+
+# local dev logs
+dev-server.log

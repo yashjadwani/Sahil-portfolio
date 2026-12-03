@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" fill="none">
+  <defs>
+    <radialGradient id="glowA" cx="25%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#c8ff00" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="82%" cy="80%" r="55%">
+      <stop offset="0%" stop-color="#7b5ea7" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="limeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c8ff00"/>
+      <stop offset="100%" stop-color="#8bb800"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1e1e1e"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#0a0a0a"/>
+  <rect width="1600" height="900" fill="url(#dotGrid)"/>
+  <rect width="1600" height="900" fill="url(#glowA)"/>
+  <rect width="1600" height="900" fill="url(#glowB)"/>
+
+  <!-- Top Editorial Header Strip -->
+  <text x="80" y="76" fill="#c8ff00" font-family="ui-monospace, Consolas, monospace" font-size="16" font-weight="600" letter-spacing="3">SCREEN 02 / EVENT DISCOVERY &amp; TICKET BOOKING</text>
+  <text x="80" y="120" fill="#f0ede8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="38" font-weight="700" letter-spacing="-0.5">Music &amp; Events — Live Concerts &amp; Pass Reservation</text>
+  <text x="80" y="154" fill="#888888" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18">Browse concerts, check venue details, select ticket tiers, and track bookings</text>
+
+  
+  <g transform="translate(80, 195)">
+    <rect width="1440" height="650" rx="20" fill="#111111" stroke="#262626" stroke-width="2"/>
+    <rect width="1440" height="44" rx="20" fill="#151515"/>
+    <rect x="0" y="24" width="1440" height="20" fill="#151515"/>
+    <line x1="0" y1="44" x2="1440" y2="44" stroke="#222222"/>
+    <circle cx="26" cy="22" r="5" fill="#2e2e2e"/>
+    <circle cx="46" cy="22" r="5" fill="#2e2e2e"/>
+    <circle cx="66" cy="22" r="5" fill="#2e2e2e"/>
+    <rect x="110" y="10" width="440" height="24" rx="12" fill="#0c0c0c" stroke="#222222"/>
+    <text x="130" y="26" fill="#777777" font-family="ui-monospace, monospace" font-size="11">beatstage.app / events</text>
+    <g transform="translate(24, 60)">
+      
+        <rect x="44" y="16" width="1308" height="176" rx="18" fill="#141414" stroke="#262626"/>
+        <rect x="76" y="42" width="146" height="26" rx="13" fill="#c8ff00"/>
+        <text x="92" y="59" fill="#0a0a0a" font-family="ui-monospace, monospace" font-size="11" font-weight="700">PRIMARY VIEW</text>
+        <text x="76" y="114" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="30" font-weight="700">Music &amp; Events — Live Concerts &amp; Pass Reservation</text>
+        <text x="76" y="148" fill="#999999" font-family="system-ui, sans-serif" font-size="16">Browse concerts, check venue details, select ticket tiers, and track bookings</text>
+        
+      <rect x="44" y="220" width="644" height="150" rx="16" fill="#131313" stroke="#242424"/>
+      <text x="72" y="262" fill="#c8ff00" font-family="ui-monospace, monospace" font-size="12">01 / MODULE</text>
+      <text x="72" y="300" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Concert Discovery</text>
+      <text x="72" y="334" fill="#999999" font-family="system-ui, sans-serif" font-size="16">Upcoming shows, festivals &amp; venue schedules.</text>
+      
+      <rect x="724" y="220" width="644" height="150" rx="16" fill="#131313" stroke="#242424"/>
+      <text x="752" y="262" fill="#777777" font-family="ui-monospace, monospace" font-size="12">02 / MODULE</text>
+      <text x="752" y="300" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Ticket Selection</text>
+      <text x="752" y="334" fill="#999999" font-family="system-ui, sans-serif" font-size="16">Clear category pricing &amp; quantity controls.</text>
+      
+      <rect x="44" y="395" width="644" height="150" rx="16" fill="#131313" stroke="#242424"/>
+      <text x="72" y="437" fill="#777777" font-family="ui-monospace, monospace" font-size="12">03 / MODULE</text>
+      <text x="72" y="475" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Express Checkout</text>
+      <text x="72" y="509" fill="#999999" font-family="system-ui, sans-serif" font-size="16">Transparent booking summary &amp; instant pass.</text>
+      
+      <rect x="724" y="395" width="644" height="150" rx="16" fill="#131313" stroke="#242424"/>
+      <text x="752" y="437" fill="#777777" font-family="ui-monospace, monospace" font-size="12">04 / MODULE</text>
+      <text x="752" y="475" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="24" font-weight="700">My Bookings</text>
+      <text x="752" y="509" fill="#999999" font-family="system-ui, sans-serif" font-size="16">Upcoming passes &amp; ticket history in one hub.</text>
+      
+        
+    </g>
+  </g>
+</svg>

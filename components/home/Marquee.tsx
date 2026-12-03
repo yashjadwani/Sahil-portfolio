@@ -1,0 +1,109 @@
+"use client";
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const uxCoreTerms = [
+  "UI/UX DESIGN",
+  "USER RESEARCH",
+  "WIREFRAMING",
+  "DESIGN SYSTEMS",
+  "INTERACTION DESIGN",
+  "PROTOTYPING",
+  "USABILITY TESTING",
+  "INFORMATION ARCHITECTURE",
+];
+
+const uxCraftTerms = [
+  "User Flows & Journeys",
+  "Visual Hierarchy",
+  "Micro-Interactions",
+  "Accessibility First",
+  "Responsive Grid Systems",
+  "Human-Centered Craft",
+  "Heuristic Evaluation",
+  "Design Thinking",
+];
+
+export default function Marquee() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const accentBandRef = useRef<HTMLDivElement>(null);
+  const darkBandRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      if (!sectionRef.current || !accentBandRef.current || !darkBandRef.current) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      gsap.to(accentBandRef.current, {
+        xPercent: -6,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 1,
+        },
+      });
+
+      gsap.to(darkBandRef.current, {
+        xPercent: 6,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 1,
+        },
+      });
+    },
+    { scope: sectionRef }
+  );
+
+  return (
+    <section
+      ref={sectionRef}
+      aria-label="UI/UX Design Disciplines"
+      className="relative py-16 sm:py-20 md:py-28 overflow-hidden bg-canvas select-none pause-on-hover"
+    >
+      <div className="relative h-32 sm:h-36 flex items-center justify-center">
+        {/* Back Crossed Ribbon: Dark Graphite */}
+        <div
+          ref={darkBandRef}
+          className="absolute -left-16 -right-16 py-3 sm:py-3.5 md:py-4 bg-surface border-y border-line rotate-[4deg] sm:rotate-[3.2deg] z-10 shadow-[0_10px_30px_rgba(0,0,0,0.65)]"
+        >
+          <div className="flex animate-marquee-reverse whitespace-nowrap">
+            {[...uxCraftTerms, ...uxCraftTerms, ...uxCraftTerms].map((term, i) => (
+              <span key={i} className="inline-flex items-center gap-4 sm:gap-6 px-4 sm:px-6">
+                <span className="font-display font-medium text-xs sm:text-sm md:text-base text-ink/90 tracking-widest uppercase">
+                  {term}
+                </span>
+                <span className="text-muted text-xs">●</span>
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Front Crossed Ribbon: Accent */}
+        <div
+          ref={accentBandRef}
+          className="absolute -left-16 -right-16 py-3 sm:py-3.5 md:py-4 bg-accent text-accent-ink -rotate-[4deg] sm:-rotate-[3.2deg] z-20 shadow-[0_14px_45px_rgba(0,0,0,0.75)]"
+        >
+          <div className="flex animate-marquee whitespace-nowrap">
+            {[...uxCoreTerms, ...uxCoreTerms, ...uxCoreTerms].map((term, i) => (
+              <span key={i} className="inline-flex items-center gap-4 sm:gap-6 px-4 sm:px-6">
+                <span className="font-display font-extrabold text-xs sm:text-sm md:text-base tracking-widest uppercase text-accent-ink">
+                  {term}
+                </span>
+                <span className="text-accent-ink text-sm">✦</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" fill="none">
+  <defs>
+    <radialGradient id="glowA" cx="25%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#c8ff00" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="82%" cy="80%" r="55%">
+      <stop offset="0%" stop-color="#7b5ea7" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="limeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c8ff00"/>
+      <stop offset="100%" stop-color="#8bb800"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1e1e1e"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#0a0a0a"/>
+  <rect width="1600" height="900" fill="url(#dotGrid)"/>
+  <rect width="1600" height="900" fill="url(#glowA)"/>
+  <rect width="1600" height="900" fill="url(#glowB)"/>
+
+  <!-- Top Editorial Header Strip -->
+  <text x="80" y="76" fill="#c8ff00" font-family="ui-monospace, Consolas, monospace" font-size="16" font-weight="600" letter-spacing="3">SCREEN 02 / INGREDIENTS &amp; COOKING FLOW</text>
+  <text x="80" y="120" fill="#f0ede8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="38" font-weight="700" letter-spacing="-0.5">Food Recipe — Nutrition, Ingredients &amp; Step Guide</text>
+  <text x="80" y="154" fill="#888888" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18">Structured preparation clarity designed for kitchen usability</text>
+
+  
+  <g transform="translate(80, 200)">
+    <rect x="0" y="0" width="350" height="630" rx="42" fill="#111111" stroke="#2a2a2a" stroke-width="2"/>
+    <rect x="12" y="12" width="326" height="606" rx="32" fill="#0b0b0b" stroke="#1c1c1c" stroke-width="1"/>
+    <!-- Dynamic Island -->
+    <rect x="125" y="24" width="100" height="22" rx="11" fill="#161616"/>
+    <circle cx="204" cy="35" r="4" fill="#252525"/>
+    <!-- Status & Header -->
+    <text x="34" y="40" fill="#666666" font-family="ui-monospace, monospace" font-size="11">9:41</text>
+    <text x="278" y="40" fill="#c8ff00" font-family="ui-monospace, monospace" font-size="11">NUTRITION</text>
+    <g transform="translate(24, 62)">
+      
+      <text x="4" y="22" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Tuscan Rigatoni</text>
+      <text x="4" y="44" fill="#c8ff00" font-family="ui-monospace, monospace" font-size="11">2 SERVINGS · 18 MIN PREP</text>
+      <rect x="0" y="64" width="302" height="106" rx="16" fill="#141414" stroke="#222222"/>
+      <text x="16" y="90" fill="#888888" font-family="ui-monospace, monospace" font-size="10">NUTRITION PER SERVING</text>
+      <text x="16" y="130" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="22" font-weight="700">420 kcal</text>
+      <text x="136" y="126" fill="#c8ff00" font-family="ui-monospace, monospace" font-size="12">18g Pro · 48g Carb</text>
+      <text x="4" y="200" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Ingredient Checklist</text>
+      <rect x="0" y="216" width="302" height="54" rx="12" fill="#121212" stroke="#222222"/>
+      <circle cx="24" cy="243" r="8" fill="#c8ff00"/>
+      <text x="44" y="248" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="13">250g Bronze-die Rigatoni</text>
+      <rect x="0" y="280" width="302" height="54" rx="12" fill="#121212" stroke="#222222"/>
+      <circle cx="24" cy="307" r="8" fill="#c8ff00"/>
+      <text x="44" y="312" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="13">4 Cloves Roasted Garlic</text>
+      <rect x="0" y="344" width="302" height="54" rx="12" fill="#121212" stroke="#222222"/>
+      <circle cx="24" cy="371" r="8" stroke="#555555" stroke-width="2"/>
+      <text x="44" y="376" fill="#aaaaaa" font-family="system-ui, sans-serif" font-size="13">Fresh Basil &amp; Olive Oil</text>
+      <rect x="0" y="430" width="302" height="48" rx="24" fill="#c8ff00"/>
+      <text x="82" y="459" fill="#0a0a0a" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Begin Cooking Mode →</text>
+    
+    </g>
+    <!-- Home bar -->
+    <rect x="115" y="604" width="120" height="4" rx="2" fill="#2a2a2a"/>
+  </g>
+  <g transform="translate(470, 200)">
+    <rect x="0" y="0" width="350" height="630" rx="42" fill="#111111" stroke="#2a2a2a" stroke-width="2"/>
+    <rect x="12" y="12" width="326" height="606" rx="32" fill="#0b0b0b" stroke="#1c1c1c" stroke-width="1"/>
+    <!-- Dynamic Island -->
+    <rect x="125" y="24" width="100" height="22" rx="11" fill="#161616"/>
+    <circle cx="204" cy="35" r="4" fill="#252525"/>
+    <!-- Status & Header -->
+    <text x="34" y="40" fill="#666666" font-family="ui-monospace, monospace" font-size="11">9:41</text>
+    <text x="278" y="40" fill="#7b5ea7" font-family="ui-monospace, monospace" font-size="11">STEP 02/05</text>
+    <g transform="translate(24, 62)">
+      
+      <rect x="0" y="0" width="302" height="10" rx="5" fill="#1e1e1e"/>
+      <rect x="0" y="0" width="128" height="10" rx="5" fill="#c8ff00"/>
+      <text x="4" y="42" fill="#c8ff00" font-family="ui-monospace, monospace" font-size="11">STEP 2 OF 5 · SIMMER SAUCE</text>
+      <text x="4" y="80" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="19" font-weight="700">Sauté Garlic Gently</text>
+      <text x="4" y="112" fill="#aaaaaa" font-family="system-ui, sans-serif" font-size="13">Warm extra-virgin olive oil on low heat</text>
+      <text x="4" y="132" fill="#aaaaaa" font-family="system-ui, sans-serif" font-size="13">for 4 minutes until fragrant golden.</text>
+      <circle cx="151" cy="260" r="82" fill="#121212" stroke="#c8ff00" stroke-width="4"/>
+      <text x="108" y="264" fill="#f0ede8" font-family="ui-monospace, monospace" font-size="30" font-weight="700">04:00</text>
+      <text x="122" y="290" fill="#888888" font-family="ui-monospace, monospace" font-size="10">BUILT-IN TIMER</text>
+      <rect x="0" y="382" width="142" height="46" rx="23" fill="#151515" stroke="#262626"/>
+      <text x="44" y="410" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="13">← Prev</text>
+      <rect x="160" y="382" width="142" height="46" rx="23" fill="#c8ff00"/>
+      <text x="200" y="410" fill="#0a0a0a" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Next Step</text>
+      <text x="64" y="476" fill="#666666" font-family="ui-monospace, monospace" font-size="11">LARGE HANDS-FREE CONTROLS</text>
+    
+    </g>
+    <!-- Home bar -->
+    <rect x="115" y="604" width="120" height="4" rx="2" fill="#2a2a2a"/>
+  </g>
+      <g transform="translate(880, 230)">
+        <rect width="640" height="96" rx="16" fill="#111111" stroke="#222222"/>
+        <text x="28" y="38" fill="#c8ff00" font-family="ui-monospace, monospace" font-size="12">KEY UX DETAIL 01</text>
+        <text x="28" y="68" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="20" font-weight="600">Clear calorie &amp; macro breakdown</text>
+      </g>
+      <g transform="translate(880, 350)">
+        <rect width="640" height="96" rx="16" fill="#111111" stroke="#222222"/>
+        <text x="28" y="38" fill="#c8ff00" font-family="ui-monospace, monospace" font-size="12">KEY UX DETAIL 02</text>
+        <text x="28" y="68" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="20" font-weight="600">Checkable ingredient preparation list</text>
+      </g>
+      <g transform="translate(880, 470)">
+        <rect width="640" height="96" rx="16" fill="#111111" stroke="#222222"/>
+        <text x="28" y="38" fill="#c8ff00" font-family="ui-monospace, monospace" font-size="12">KEY UX DETAIL 03</text>
+        <text x="28" y="68" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="20" font-weight="600">Focused single-step cooking card</text>
+      </g>
+      <g transform="translate(880, 590)">
+        <rect width="640" height="96" rx="16" fill="#111111" stroke="#222222"/>
+        <text x="28" y="38" fill="#c8ff00" font-family="ui-monospace, monospace" font-size="12">KEY UX DETAIL 04</text>
+        <text x="28" y="68" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="20" font-weight="600">Built-in countdown kitchen timer</text>
+      </g>
+</svg>

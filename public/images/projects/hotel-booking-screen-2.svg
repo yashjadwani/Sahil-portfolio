@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" fill="none">
+  <defs>
+    <radialGradient id="glowA" cx="25%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#7b5ea7" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="82%" cy="80%" r="55%">
+      <stop offset="0%" stop-color="#c8ff00" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="limeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7b5ea7"/>
+      <stop offset="100%" stop-color="#8bb800"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1e1e1e"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#0a0a0a"/>
+  <rect width="1600" height="900" fill="url(#dotGrid)"/>
+  <rect width="1600" height="900" fill="url(#glowA)"/>
+  <rect width="1600" height="900" fill="url(#glowB)"/>
+
+  <!-- Top Editorial Header Strip -->
+  <text x="80" y="76" fill="#7b5ea7" font-family="ui-monospace, Consolas, monospace" font-size="16" font-weight="600" letter-spacing="3">SCREEN 02 / ROOM SELECTION &amp; CHECKOUT</text>
+  <text x="80" y="120" fill="#f0ede8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="38" font-weight="700" letter-spacing="-0.5">Hotel Booking — Room Comparison &amp; Reservation</text>
+  <text x="80" y="154" fill="#888888" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18">Clear room specifications, transparent pricing breakdown, and instant confirmation</text>
+
+  
+  <g transform="translate(80, 200)">
+    <rect x="0" y="0" width="350" height="630" rx="42" fill="#111111" stroke="#2a2a2a" stroke-width="2"/>
+    <rect x="12" y="12" width="326" height="606" rx="32" fill="#0b0b0b" stroke="#1c1c1c" stroke-width="1"/>
+    <!-- Dynamic Island -->
+    <rect x="125" y="24" width="100" height="22" rx="11" fill="#161616"/>
+    <circle cx="204" cy="35" r="4" fill="#252525"/>
+    <!-- Status & Header -->
+    <text x="34" y="40" fill="#666666" font-family="ui-monospace, monospace" font-size="11">9:41</text>
+    <text x="278" y="40" fill="#7b5ea7" font-family="ui-monospace, monospace" font-size="11">ROOMS</text>
+    <g transform="translate(24, 62)">
+      
+      <rect x="0" y="0" width="302" height="148" rx="16" fill="#1a1528" stroke="#7b5ea7"/>
+      <text x="18" y="34" fill="#c8ff00" font-family="ui-monospace, monospace" font-size="10">SUITE OVERVIEW · 42 SQM</text>
+      <text x="18" y="68" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Executive Lake Suite</text>
+      <text x="18" y="94" fill="#aaaaaa" font-family="system-ui, sans-serif" font-size="12">King Bed · Private Balcony · Spa Access</text>
+      <text x="18" y="128" fill="#c8ff00" font-family="ui-monospace, monospace" font-size="12">FREE CANCELLATION BEFORE OCT 10</text>
+      <text x="4" y="180" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Included Amenities</text>
+      <rect x="0" y="196" width="302" height="46" rx="12" fill="#131313" stroke="#222222"/>
+      <text x="16" y="224" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="13">✓ Complimentary Artisan Breakfast</text>
+      <rect x="0" y="252" width="302" height="46" rx="12" fill="#131313" stroke="#222222"/>
+      <text x="16" y="280" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="13">✓ High-Speed Workspace Wi-Fi</text>
+      <rect x="0" y="308" width="302" height="46" rx="12" fill="#131313" stroke="#222222"/>
+      <text x="16" y="336" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="13">✓ Flexible Check-in Window</text>
+      <rect x="0" y="424" width="302" height="50" rx="25" fill="#c8ff00"/>
+      <text x="86" y="454" fill="#0a0a0a" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Select This Room →</text>
+    
+    </g>
+    <!-- Home bar -->
+    <rect x="115" y="604" width="120" height="4" rx="2" fill="#2a2a2a"/>
+  </g>
+  <g transform="translate(470, 200)">
+    <rect x="0" y="0" width="350" height="630" rx="42" fill="#111111" stroke="#2a2a2a" stroke-width="2"/>
+    <rect x="12" y="12" width="326" height="606" rx="32" fill="#0b0b0b" stroke="#1c1c1c" stroke-width="1"/>
+    <!-- Dynamic Island -->
+    <rect x="125" y="24" width="100" height="22" rx="11" fill="#161616"/>
+    <circle cx="204" cy="35" r="4" fill="#252525"/>
+    <!-- Status & Header -->
+    <text x="34" y="40" fill="#666666" font-family="ui-monospace, monospace" font-size="11">9:41</text>
+    <text x="278" y="40" fill="#c8ff00" font-family="ui-monospace, monospace" font-size="11">SUMMARY</text>
+    <g transform="translate(24, 62)">
+      
+      <text x="4" y="22" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Booking Summary</text>
+      <rect x="0" y="46" width="302" height="92" rx="14" fill="#141414" stroke="#242424"/>
+      <text x="16" y="76" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="15" font-weight="700">The Atelier Courtyard</text>
+      <text x="16" y="100" fill="#888888" font-family="ui-monospace, monospace" font-size="11">OCT 12 → OCT 15 (3 NIGHTS)</text>
+      <text x="16" y="122" fill="#7b5ea7" font-family="ui-monospace, monospace" font-size="11">2 GUESTS · 1 LAKE SUITE</text>
+      <rect x="0" y="156" width="302" height="170" rx="14" fill="#131313" stroke="#222222"/>
+      <text x="16" y="186" fill="#888888" font-family="system-ui, sans-serif" font-size="13">$148 × 3 nights</text>
+      <text x="234" y="186" fill="#f0ede8" font-family="ui-monospace, monospace" font-size="13">$444</text>
+      <text x="16" y="218" fill="#888888" font-family="system-ui, sans-serif" font-size="13">Taxes &amp; Hospitality Fee</text>
+      <text x="234" y="218" fill="#f0ede8" font-family="ui-monospace, monospace" font-size="13">$36</text>
+      <line x1="16" y1="244" x2="286" y2="244" stroke="#222222"/>
+      <text x="16" y="280" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Total Payable</text>
+      <text x="226" y="280" fill="#c8ff00" font-family="ui-monospace, monospace" font-size="18" font-weight="700">$480</text>
+      <rect x="0" y="424" width="302" height="50" rx="25" fill="#c8ff00"/>
+      <text x="78" y="454" fill="#0a0a0a" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Confirm Reservation ✓</text>
+    
+    </g>
+    <!-- Home bar -->
+    <rect x="115" y="604" width="120" height="4" rx="2" fill="#2a2a2a"/>
+  </g>
+      <g transform="translate(880, 230)">
+        <rect width="640" height="96" rx="16" fill="#111111" stroke="#222222"/>
+        <text x="28" y="38" fill="#7b5ea7" font-family="ui-monospace, monospace" font-size="12">KEY UX DETAIL 01</text>
+        <text x="28" y="68" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="20" font-weight="600">Amenity &amp; cancellation clarity</text>
+      </g>
+      <g transform="translate(880, 350)">
+        <rect width="640" height="96" rx="16" fill="#111111" stroke="#222222"/>
+        <text x="28" y="38" fill="#7b5ea7" font-family="ui-monospace, monospace" font-size="12">KEY UX DETAIL 02</text>
+        <text x="28" y="68" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="20" font-weight="600">No hidden surprise fees</text>
+      </g>
+      <g transform="translate(880, 470)">
+        <rect width="640" height="96" rx="16" fill="#111111" stroke="#222222"/>
+        <text x="28" y="38" fill="#7b5ea7" font-family="ui-monospace, monospace" font-size="12">KEY UX DETAIL 03</text>
+        <text x="28" y="68" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="20" font-weight="600">Step-by-step booking summary</text>
+      </g>
+      <g transform="translate(880, 590)">
+        <rect width="640" height="96" rx="16" fill="#111111" stroke="#222222"/>
+        <text x="28" y="38" fill="#7b5ea7" font-family="ui-monospace, monospace" font-size="12">KEY UX DETAIL 04</text>
+        <text x="28" y="68" fill="#f0ede8" font-family="system-ui, sans-serif" font-size="20" font-weight="600">Instant reservation confirmation</text>
+      </g>
+</svg>

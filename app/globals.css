@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens (Tailwind v4) ────────────────────── */
+@theme {
+  --font-display: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  --font-body: var(--font-dm-sans), "DM Sans", sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+
+  /* ─── Palette ─────────────────────────────────────────
+     The only block to edit when repainting the site.
+     Every colour below is referenced through a semantic
+     token, so nothing else in the codebase hardcodes a hex. */
+  --palette-canvas: #101010;
+  --palette-surface: #161616;
+  --palette-ink: #edeae2;
+  --palette-secondary: #a6a29a;
+  --palette-muted: #8c8880;
+  --palette-line: #2a2a28;
+  --palette-line-strong: #6a6760;
+  --palette-accent: #e0a458;
+  --palette-accent-hover: #eeb96f;
+  --palette-accent-ink: #101010;
+
+  /* ─── Semantic tokens ─────────────────────────────────── */
+  --color-canvas: var(--palette-canvas);
+  --color-surface: var(--palette-surface);
+  --color-ink: var(--palette-ink);
+  --color-secondary: var(--palette-secondary);
+  --color-muted: var(--palette-muted);
+  --color-line: var(--palette-line);
+  --color-line-strong: var(--palette-line-strong);
+  --color-accent: var(--palette-accent);
+  --color-accent-hover: var(--palette-accent-hover);
+  --color-accent-ink: var(--palette-accent-ink);
+
+  /* Animations */
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 36s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+/* ─── Keyframes ───────────────────────────────────────── */
+@keyframes marquee {
+  0%   { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes marquee-reverse {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-16px); }
+}
+
+/* ─── Base Reset ──────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-dm-sans), "DM Sans", sans-serif;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom cursor only on fine pointer devices */
+  @media (hover: hover) and (pointer: fine) {
+    body, body * {
+      cursor: none !important;
+    }
+  }
+
+  ::-webkit-scrollbar       { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--color-canvas); }
+  ::-webkit-scrollbar-thumb { background: var(--color-line-strong); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
+
+  ::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  a   { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    body, body * {
+      cursor: auto !important;
+    }
+  }
+}
+
+/* ─── Utilities ───────────────────────────────────────── */
+@layer utilities {
+  .font-display {
+    font-family: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  }
+  .font-body {
+    font-family: var(--font-dm-sans), "DM Sans", sans-serif;
+  }
+  .font-mono {
+    font-family: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  .container-editorial {
+    width: 100%;
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .container-editorial {
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+    }
+  }
+
+  .text-highlight {
+    color: var(--color-accent);
+  }
+
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  .link-underline:hover::after {
+    transform: scaleX(1);
+  }
+
+  .animate-marquee {
+    animation: marquee 32s linear infinite;
+  }
+  .animate-marquee-reverse {
+    animation: marquee-reverse 36s linear infinite;
+  }
+  .pause-on-hover:hover .animate-marquee,
+  .pause-on-hover:hover .animate-marquee-reverse {
+    animation-play-state: paused;
+  }
+
+  .snap-x-mandatory {
+    scroll-snap-type: x mandatory;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .snap-x-mandatory::-webkit-scrollbar { display: none; }
+  .snap-start { scroll-snap-align: start; }
+}
