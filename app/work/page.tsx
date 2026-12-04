@@ -5,7 +5,7 @@ import WorkHero from "@/components/work/WorkHero";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Selected UI/UX and digital experience design projects by Sahil Jadwani — spanning Mobile Apps, Websites, Web App case studies, and Logo Design.",
+    "Selected UI/UX and digital experience design projects by Sahil Jadwani - spanning Mobile Apps, Websites, and Web App case studies.",
 };
 
 export default function WorkPage() {

@@ -139,15 +139,12 @@ function DisciplineSection({
   onFocus: () => void;
   onReset: () => void;
 }) {
-  const isLogoCategory = catName === "Logo Design";
   const pairItems =
-    !isLogoCategory && items.length > 1
+    items.length > 1
       ? items.slice(0, items.length - (items.length % 2))
       : [];
   const trailingSingle =
-    !isLogoCategory && items.length % 2 === 1
-      ? items[items.length - 1]
-      : null;
+    items.length % 2 === 1 ? items[items.length - 1] : null;
 
   return (
     <section className="relative">
@@ -162,7 +159,7 @@ function DisciplineSection({
           </span>
           <div>
             <p className="text-[11px] font-mono text-accent uppercase tracking-widest mb-1">
-              {isLogoCategory ? "Brand & Emblem Wall" : "Discipline"}
+              Discipline
             </p>
             <h2 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-ink tracking-tight">
               {catName}
@@ -179,15 +176,7 @@ function DisciplineSection({
         </button>
       </div>
 
-      {isLogoCategory ? (
-        /* Logo Design — Visual + Name Only (No Internal Detail Page) */
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-x-6 sm:gap-x-8 gap-y-12 items-start">
-          {items.map((project, i) => (
-            <LogoGalleryItem key={project.id} project={project} index={i} />
-          ))}
-        </div>
-      ) : (
-        <div className="space-y-16 md:space-y-24">
+      <div className="space-y-16 md:space-y-24">
           {/* 2-Column Staggered Layout — Right Column Lifted Upwards */}
           {pairItems.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-14 gap-y-14 md:gap-y-20 items-start">
@@ -214,7 +203,6 @@ function DisciplineSection({
             />
           )}
         </div>
-      )}
     </section>
   );
 }
@@ -381,49 +369,6 @@ function PanoramicFeature({
   );
 }
 
-function LogoGalleryItem({
-  project,
-  index,
-}: {
-  project: Project;
-  index: number;
-}) {
-  const isMiddleLifted = index % 3 === 1;
-  return (
-    <motion.figure
-      initial={{ opacity: 0, y: 24, scale: 0.97 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: false, amount: 0.14 }}
-      transition={{
-        duration: 0.5,
-        delay: index * 0.05,
-        ease: [0.19, 1, 0.22, 1],
-      }}
-      whileHover={{ y: -6 }}
-      className={`group ${isMiddleLifted ? "md:-mt-4" : "md:mt-4"}`}
-    >
-      <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-canvas transition-shadow duration-500 group-hover:shadow-[0_20px_50px_color-mix(in_srgb,var(--color-accent)_12%,transparent)]">
-        {project.coverImage && (
-          <img
-            src={project.coverImage}
-            alt={project.title}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-          />
-        )}
-      </div>
-
-      <figcaption className="mt-3.5 pt-2.5 border-t border-line flex items-baseline justify-between gap-2">
-        <span className="font-display font-semibold text-sm sm:text-base text-ink group-hover:text-accent transition-colors">
-          {project.title}
-        </span>
-        <span className="text-[11px] font-mono text-muted flex-shrink-0">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-      </figcaption>
-    </motion.figure>
-  );
-}
-
 function KineticIndexView({ items }: { items: Project[] }) {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [pointerY, setPointerY] = useState(0);
@@ -470,7 +415,6 @@ function KineticIndexView({ items }: { items: Project[] }) {
       </AnimatePresence>
 
       {items.map((project, idx) => {
-        const isLogo = project.hasDetailPage === false;
         const rowContent = (
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-6 sm:py-7 px-1">
             <div className="flex items-baseline gap-5 sm:gap-8 min-w-0">
@@ -488,7 +432,7 @@ function KineticIndexView({ items }: { items: Project[] }) {
               </span>
               <span className="text-xs font-mono text-muted">{project.year}</span>
               <span className="text-xs font-mono text-accent w-24 whitespace-nowrap text-right">
-                {isLogo ? "Logo Mark" : "Case Study →"}
+                Case Study →
               </span>
             </div>
           </div>
@@ -500,13 +444,9 @@ function KineticIndexView({ items }: { items: Project[] }) {
             onMouseEnter={() => setHoveredId(project.id)}
             className="group relative transition-colors hover:bg-surface/60"
           >
-            {isLogo ? (
-              <div className="block">{rowContent}</div>
-            ) : (
-              <Link href={`/work/${project.slug}`} className="block">
-                {rowContent}
-              </Link>
-            )}
+            <Link href={`/work/${project.slug}`} className="block">
+              {rowContent}
+            </Link>
           </div>
         );
       })}

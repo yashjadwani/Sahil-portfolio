@@ -139,7 +139,7 @@ export default function SelectedWork() {
                     Explore All {projects.length} Projects
                   </p>
                   <p className="text-sm text-secondary font-body">
-                    Browse by category: Mobile Apps, Websites, Web App, and Logo Design.
+                    Browse by category: Mobile Apps, Websites, and Web Apps.
                   </p>
                 </div>
                 <span className="inline-flex items-center gap-2 text-xs font-mono text-ink group-hover:text-accent">
