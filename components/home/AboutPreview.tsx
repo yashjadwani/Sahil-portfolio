@@ -1,11 +1,57 @@
 "use client";
-import { useState } from "react";
-import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import {
+  motion,
+  AnimatePresence,
+  useInView,
+  useReducedMotion,
+  animate,
+} from "framer-motion";
 import Magnetic from "@/components/ui/Magnetic";
 import RevealImage from "@/components/ui/RevealImage";
 import SplitText from "@/components/ui/SplitText";
 import { profile } from "@/lib/data/profile";
+
+function AnimatedStatCounter({
+  target,
+  decimals = 0,
+  suffix = "",
+}: {
+  target: number;
+  decimals?: number;
+  suffix?: string;
+}) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const inView = useInView(ref, { once: false, amount: 0.2 });
+  const prefersReducedMotion = useReducedMotion();
+  const [animated, setAnimated] = useState(0);
+
+  useEffect(() => {
+    if (prefersReducedMotion || !inView) return;
+
+    const controls = animate(0, target, {
+      duration: 0.55,
+      ease: "easeOut",
+      onUpdate: setAnimated,
+    });
+
+    return () => controls.stop();
+  }, [inView, target, prefersReducedMotion]);
+
+  const value = prefersReducedMotion ? target : inView ? animated : 0;
+  const formatted =
+    decimals > 0 ? value.toFixed(decimals) : String(Math.round(value));
+
+  return (
+    <p
+      ref={ref}
+      className="font-display font-extrabold text-2xl md:text-3xl text-accent tabular-nums"
+    >
+      {formatted}
+      {suffix}
+    </p>
+  );
+}
 
 const methodologySteps = [
   {
@@ -43,13 +89,13 @@ export default function AboutPreview() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column */}
           <div className="lg:col-span-6 space-y-6">
-            <p className="text-secondary font-mono text-xs tracking-widest uppercase">
+            <p className="text-accent font-mono text-xs tracking-widest uppercase">
               02 / About &amp; Approach
             </p>
 
             <h2 className="font-display font-bold text-4xl sm:text-5xl md:text-6xl text-ink leading-[1.02] tracking-tight">
               <SplitText text="Designing with" />{" "}
-              <span className="text-highlight">
+              <span className="text-gradient-lime">
                 Intentionality.
               </span>
             </h2>
@@ -95,7 +141,7 @@ export default function AboutPreview() {
                     <p className="text-sm text-ink font-body leading-relaxed mb-2">
                       {methodologySteps[activeStep].summary}
                     </p>
-                    <span className="text-[11px] font-mono text-muted">
+                    <span className="text-[11px] font-mono text-accent">
                       Deliverable: {methodologySteps[activeStep].deliverable}
                     </span>
                   </motion.div>
@@ -105,12 +151,12 @@ export default function AboutPreview() {
 
             <div className="pt-2">
               <Magnetic strength={0.2}>
-                <Link
-                  href="/about"
+                <a
+                  href="#about"
                   className="inline-flex items-center gap-3 text-xs font-mono uppercase tracking-widest text-ink border border-line-strong px-6 py-3.5 rounded-full hover:border-accent hover:text-accent transition-colors duration-300"
                 >
                   Read Full Story →
-                </Link>
+                </a>
               </Magnetic>
             </div>
           </div>
@@ -131,7 +177,7 @@ export default function AboutPreview() {
                     <h3 className="font-display font-bold text-xl text-ink">
                       {profile.name}
                     </h3>
-                    <p className="text-xs font-mono text-secondary">{profile.title}</p>
+                    <p className="text-xs font-mono text-accent">{profile.title}</p>
                   </div>
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-mono bg-accent text-accent-ink font-medium px-3 py-1 rounded-full">
                     Open ✦
@@ -140,22 +186,49 @@ export default function AboutPreview() {
               </div>
 
               <div className="grid grid-cols-3 gap-4 border-y border-line py-5">
-                {[
-                  { number: "2.5+", label: "Years Exp." },
-                  { number: "40+", label: "Projects" },
-                  { number: "Google", label: "UX Certified" },
-                ].map((stat) => (
-                  <div key={stat.label}>
-                    <p className="font-display font-extrabold text-2xl md:text-3xl text-ink">
-                      {stat.number}
-                    </p>
-                    <p className="text-xs text-secondary font-body mt-1">{stat.label}</p>
-                  </div>
-                ))}
+                <div>
+                  <AnimatedStatCounter target={2.5} decimals={1} suffix="+" />
+                  <p className="text-xs text-secondary font-body mt-1">Years Exp.</p>
+                </div>
+                <div>
+                  <AnimatedStatCounter target={20} decimals={0} suffix="+" />
+                  <p className="text-xs text-secondary font-body mt-1">Projects</p>
+                </div>
+                <a
+                  href={profile.certificateUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor-label="CERT"
+                  className="group block"
+                >
+                  <motion.p
+                    initial={{ opacity: 0, y: 8 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.4 }}
+                    transition={{ duration: 0.6 }}
+                    className="font-display font-extrabold text-2xl md:text-3xl text-accent group-hover:text-ink transition-colors inline-flex items-baseline gap-1.5"
+                  >
+                    <span>Google</span>
+                    <span className="text-xs font-mono opacity-75 group-hover:opacity-100">↗</span>
+                  </motion.p>
+                  <p className="text-xs text-secondary group-hover:text-accent font-body mt-1 transition-colors">
+                    UX Certified
+                  </p>
+                </a>
               </div>
 
               <div className="flex flex-wrap gap-2">
-                {["Figma", "Figma AI", "UX Pilot", "Adobe XD", "HTML / CSS", "Design Systems"].map(
+                {[
+                  "Figma",
+                  "Adobe Creative Suite",
+                  "Adobe Illustrator",
+                  "Adobe Photoshop",
+                  "Adobe XD",
+                  "Figma AI",
+                  "UX Pilot",
+                  "Design Systems",
+                  "HTML / CSS",
+                ].map(
                   (t) => (
                     <span
                       key={t}

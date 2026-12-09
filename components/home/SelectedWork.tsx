@@ -1,20 +1,21 @@
 "use client";
 import { useRef } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { getFeaturedProjects, projects } from "@/lib/data/projects";
-import SplitText from "@/components/ui/SplitText";
+import ProjectVisualPreview from "@/components/ui/ProjectVisualPreview";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import Magnetic from "@/components/ui/Magnetic";
+import { useCaseStudy } from "@/components/work/CaseStudyProvider";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const featuredProjects = getFeaturedProjects();
 
 export default function SelectedWork() {
+  const { openCaseStudy } = useCaseStudy();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -63,8 +64,8 @@ export default function SelectedWork() {
                 01 / Selected Work
               </p>
               <h2 className="font-display font-bold text-5xl xl:text-6xl text-ink leading-[1.02] tracking-tight">
-                <SplitText text="Crafted" />{" "}
-                <span className="text-highlight">
+                Crafted{" "}
+                <span className="text-gradient-lime">
                   Case Studies
                 </span>
               </h2>
@@ -75,12 +76,12 @@ export default function SelectedWork() {
                 Scroll to glide horizontally →
               </span>
               <Magnetic strength={0.2}>
-                <Link
-                  href="/work"
+                <a
+                  href="#work"
                   className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-secondary border border-line px-5 py-3 rounded-full hover:border-accent hover:text-accent transition-colors"
                 >
                   All {projects.length} Projects →
-                </Link>
+                </a>
               </Magnetic>
             </div>
           </div>
@@ -88,22 +89,26 @@ export default function SelectedWork() {
           <div className="container-editorial overflow-visible">
             <div ref={trackRef} className="flex gap-6 w-max will-change-transform">
               {featuredProjects.map((project, i) => (
-                <Link
+                <button
+                  type="button"
                   key={project.id}
-                  href={`/work/${project.slug}`}
-                  className="block w-[540px] xl:w-[600px] flex-shrink-0"
+                  onClick={() => openCaseStudy(project.slug)}
+                  className="block w-[540px] xl:w-[600px] flex-shrink-0 text-left"
                 >
                   <SpotlightCard
                     cursorLabel="CASE STUDY"
+                    accentColor="color-mix(in srgb, var(--color-accent) 14%, transparent)"
                     className="group h-full rounded-2xl border border-line bg-surface hover:border-line-strong p-6 transition-colors duration-300"
                   >
                     <div className="h-[270px] xl:h-[300px] rounded-xl overflow-hidden border border-line bg-canvas mb-6">
-                      {project.coverImage && (
+                      {project.coverImage ? (
                         <img
                           src={project.coverImage}
                           alt={project.title}
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                         />
+                      ) : (
+                        <ProjectVisualPreview type={project.previewType} />
                       )}
                     </div>
 
@@ -123,12 +128,12 @@ export default function SelectedWork() {
                       {project.shortDescription}
                     </p>
                   </SpotlightCard>
-                </Link>
+                </button>
               ))}
 
               {/* End Archive Card */}
-              <Link
-                href="/work"
+              <a
+                href="#work"
                 className="w-[340px] flex-shrink-0 rounded-2xl border border-dashed border-line bg-surface hover:border-accent transition-colors p-8 flex flex-col justify-between group"
               >
                 <span className="text-xs font-mono text-accent uppercase tracking-widest">
@@ -139,13 +144,13 @@ export default function SelectedWork() {
                     Explore All {projects.length} Projects
                   </p>
                   <p className="text-sm text-secondary font-body">
-                    Browse by category: Mobile Apps, Websites, and Web Apps.
+                    Browse by category: Mobile Apps, Websites, and Web App case studies.
                   </p>
                 </div>
                 <span className="inline-flex items-center gap-2 text-xs font-mono text-ink group-hover:text-accent">
                   View Category Archive →
                 </span>
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -160,17 +165,17 @@ export default function SelectedWork() {
             </p>
             <h2 className="font-display font-bold text-4xl sm:text-5xl text-ink leading-[1.02] tracking-tight">
               Crafted{" "}
-              <span className="text-highlight">
+              <span className="text-gradient-lime">
                 Case Studies
               </span>
             </h2>
           </div>
-          <Link
-            href="/work"
+          <a
+            href="#work"
             className="text-xs font-mono uppercase tracking-widest text-accent"
           >
             View All {projects.length} Projects →
-          </Link>
+          </a>
         </div>
 
         <div className="space-y-5">
@@ -182,15 +187,21 @@ export default function SelectedWork() {
               viewport={{ once: false, amount: 0.15 }}
               transition={{ duration: 0.55, delay: i * 0.06, ease: [0.19, 1, 0.22, 1] }}
             >
-              <Link href={`/work/${project.slug}`} className="block">
+              <button
+                type="button"
+                onClick={() => openCaseStudy(project.slug)}
+                className="block w-full text-left"
+              >
                 <div className="group rounded-2xl border border-line bg-surface hover:border-line-strong p-4 sm:p-5 space-y-4 transition-colors">
                   <div className="h-48 sm:h-52 rounded-xl overflow-hidden border border-line bg-canvas">
-                    {project.coverImage && (
+                    {project.coverImage ? (
                       <img
                         src={project.coverImage}
                         alt={project.title}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
+                    ) : (
+                      <ProjectVisualPreview type={project.previewType} compact />
                     )}
                   </div>
                   <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-muted">
@@ -204,18 +215,18 @@ export default function SelectedWork() {
                     {project.shortDescription}
                   </p>
                 </div>
-              </Link>
+              </button>
             </motion.div>
           ))}
         </div>
 
         <div className="mt-8 flex justify-center">
-          <Link
-            href="/work"
+          <a
+            href="#work"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-accent text-accent-ink font-display font-bold px-7 py-4 rounded-full text-xs uppercase tracking-widest hover:bg-accent-hover transition-colors"
           >
             View All {projects.length} Projects →
-          </Link>
+          </a>
         </div>
       </div>
     </section>

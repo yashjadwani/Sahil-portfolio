@@ -8,7 +8,6 @@ import "./globals.css";
 import Navigation from "@/components/layout/Navigation";
 import Footer from "@/components/layout/Footer";
 import CustomCursor from "@/components/layout/CustomCursor";
-import PageTransition from "@/components/layout/PageTransition";
 import Preloader from "@/components/layout/Preloader";
 import ScrollProgress from "@/components/layout/ScrollProgress";
 
@@ -91,7 +90,7 @@ export default function RootLayout({
         <CustomCursor />
         <Navigation />
         <main className="min-h-screen">
-          <PageTransition>{children}</PageTransition>
+          {children}
         </main>
         <Footer />
       </body>

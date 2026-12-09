@@ -32,7 +32,7 @@ export default function WorkHero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.15, ease: [0.19, 1, 0.22, 1] }}
-            className="inline-block text-highlight"
+            className="inline-block text-gradient-lime"
           >
             Work.
           </motion.span>
@@ -44,7 +44,7 @@ export default function WorkHero() {
           transition={{ duration: 0.65, delay: 0.22, ease: [0.19, 1, 0.22, 1] }}
           className="text-secondary text-sm md:text-base font-body leading-relaxed max-w-md md:text-right"
         >
-          {projects.length} works across Mobile Apps, Websites, and Web Apps — crafted from research and flows to high-fidelity interfaces.
+          {projects.length} works across Mobile Apps, Websites, and Web App case studies—crafted from research and flows to high-fidelity interfaces.
         </motion.p>
       </div>
 

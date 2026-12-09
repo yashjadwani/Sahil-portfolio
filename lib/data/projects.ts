@@ -55,6 +55,22 @@ export interface CaseStudySection {
   learnings: string;
 }
 
+export type ProjectPreviewId =
+  | "food-recipe"
+  | "hotel-booking"
+  | "dating-app"
+  | "food-delivery"
+  | "it-company"
+  | "cyber-security"
+  | "ui-agency"
+  | "music-event"
+  | "shubh-prarambh"
+  | "holo-collection"
+  | "cafe-branding"
+  | "entrivis"
+  | "aaraminn"
+  | "broholic";
+
 export interface ProjectGalleryImage {
   src: string;
   label: string;
@@ -76,10 +92,12 @@ export interface Project {
   shortDescription: string;
   coverImage?: string;
   galleryImages?: ProjectGalleryImage[];
+  hasDetailPage?: boolean;
   tags: string[];
   tools: string[];
   featured: boolean;
   color: string;
+  previewType: ProjectPreviewId;
   caseStudy: CaseStudySection;
 }
 
@@ -103,20 +121,21 @@ export const projects: Project[] = [
     tags: ["Mobile Application", "Pink & Red", "Poppins & League Spartan", "15 Screens"],
     tools: ["Figma", "League Spartan & Poppins", "Prototyping"],
     featured: true,
-    color: "#c8ff00",
+    color: "#9e866e",
     coverImage: "/images/projects/food-recipe-cover.jpg",
     galleryImages: [
       {
-        src: "/images/projects/food-recipe-screen-1.svg",
+        src: "/images/projects/food-recipe-screen-1.png",
         label: "Application UI 01",
         caption: "Home Recipe Discovery, Categories & Food Exploration",
       },
       {
-        src: "/images/projects/food-recipe-screen-2.svg",
+        src: "/images/projects/food-recipe-screen-2.png",
         label: "Application UI 02",
         caption: "Recipe Details, Ingredients, Nutrition & Personal Recipes",
       },
     ],
+    previewType: "food-recipe",
     caseStudy: {
       overview:
         "The Food Recipe Application is a mobile platform designed in a warm Pink (#FFC6C9), Red-Pink (#FD5D69), and Warm White (#FFFDF9) visual system powered by League Spartan and Poppins typography. Across an approximately 15-screen scope, users can explore recipes, view ingredient lists and nutritional information, save favourites, and add their own personal recipes.",
@@ -171,7 +190,7 @@ export const projects: Project[] = [
           { name: "Brown Pod", hex: "#3E2823" },
           { name: "Deep Black", hex: "#1C0F0D" },
         ],
-        specimenImage: "/images/projects/food-recipe-design-system.svg",
+        specimenImage: "/images/projects/food-recipe-design-system.jpg",
       },
       hiFiScreens: [
         "Home & Explore Recipes — Warm White (#FFFDF9) and Soft Pink food categories, featured dishes, and photography.",
@@ -207,20 +226,21 @@ export const projects: Project[] = [
     tags: ["Mobile Application", "Indigo & Lavender", "Inter Typography", "Reservation UX"],
     tools: ["Figma", "Inter Design System", "Prototyping"],
     featured: true,
-    color: "#7b5ea7",
+    color: "#6b6e70",
     coverImage: "/images/projects/hotel-booking-cover.jpg",
     galleryImages: [
       {
-        src: "/images/projects/hotel-booking-screen-1.svg",
+        src: "/images/projects/hotel-booking-screen-1.png",
         label: "Application UI 01",
         caption: "Destination Search, Dates, Filters & Hotel Listings",
       },
       {
-        src: "/images/projects/hotel-booking-screen-2.svg",
+        src: "/images/projects/hotel-booking-screen-2.png",
         label: "Application UI 02",
         caption: "Room Selection, Booking Summary & Reservation Details",
       },
     ],
+    previewType: "hotel-booking",
     caseStudy: {
       overview:
         "The Hotel Booking Application is a mobile-first platform designed to simplify discovering hotels, exploring accommodation options, and making reservations. Styled in an Indigo (#4C4DDC) and Light Lavender (#E4E4FA) visual direction with Inter typography, users search by destination, travel dates, and guest requirements, compare properties and facilities, select rooms, and manage bookings in one organized mobile experience.",
@@ -274,7 +294,7 @@ export const projects: Project[] = [
           { name: "Soft Periwinkle", hex: "#C8C8F4" },
           { name: "Light Gray", hex: "#E1E1E1" },
         ],
-        specimenImage: "/images/projects/hotel-booking-design-system.svg",
+        specimenImage: "/images/projects/hotel-booking-design-system.jpg",
       },
       hiFiScreens: [
         "Home & Hotel Search — Destination lookup, check-in/check-out calendar, guest/room picker, and popular destinations.",
@@ -310,20 +330,21 @@ export const projects: Project[] = [
     tags: ["Mobile Application", "Navy & Gold", "Cormorant Garamond", "Matching & Groups"],
     tools: ["Figma", "Adobe XD", "Cormorant & Source Serif"],
     featured: true,
-    color: "#7b5ea7",
+    color: "#6b6e70",
     coverImage: "/images/projects/dating-app-cover.jpg",
     galleryImages: [
       {
-        src: "/images/projects/dating-app-screen-1.svg",
+        src: "/images/projects/dating-app-screen-1.png",
         label: "Application UI 01",
         caption: "Interest-Based Profile Discovery & Mutual Match Confirmation",
       },
       {
-        src: "/images/projects/dating-app-screen-2.svg",
+        src: "/images/projects/dating-app-screen-2.png",
         label: "Application UI 02",
         caption: "1-on-1 Messaging, Group Conversations & Media Sharing",
       },
     ],
+    previewType: "dating-app",
     caseStudy: {
       overview:
         "The Dating & Social Connection Application is a mobile-first platform built in an elegant Navy (#0F172A), Gold (#D4A373), and Warm Neutrals (#F5F1E8) direction with Cormorant Garamond and Source Serif Pro typography—bringing personalized profile creation, interest-based discovery, mutual matching, private 1-to-1 messaging, group chats, and media sharing together into one cohesive social experience.",
@@ -378,7 +399,7 @@ export const projects: Project[] = [
           { name: "Warm Cream", hex: "#F8F4EC" },
           { name: "Dark Charcoal", hex: "#1F242D" },
         ],
-        specimenImage: "/images/projects/dating-app-design-system.svg",
+        specimenImage: "/images/projects/dating-app-design-system.jpg",
       },
       hiFiScreens: [
         "Onboarding & Discovery — Warm Navy & Sand profile cards highlighting photography, shared interests, and compatibility.",
@@ -414,20 +435,21 @@ export const projects: Project[] = [
     tags: ["Mobile Application", "Red & White", "Montserrat & Plus Jakarta Sans", "Delivery Tracking"],
     tools: ["Figma", "Montserrat & Plus Jakarta Sans", "Prototyping"],
     featured: false,
-    color: "#c8ff00",
+    color: "#9e866e",
     coverImage: "/images/projects/food-delivery-cover.jpg",
     galleryImages: [
       {
-        src: "/images/projects/food-delivery-screen-1.svg",
+        src: "/images/projects/food-delivery-screen-1.png",
         label: "Application UI 01",
         caption: "Explore Nearby Restaurants, Cuisines & Dish Selection",
       },
       {
-        src: "/images/projects/food-delivery-screen-2.svg",
+        src: "/images/projects/food-delivery-screen-2.png",
         label: "Application UI 02",
         caption: "Basket Controls, Order Tracking Map & Profile Hub",
       },
     ],
+    previewType: "food-delivery",
     caseStudy: {
       overview:
         "The Food Delivery Application is a mobile-first platform built in a vibrant Red & White direction with Montserrat and Plus Jakarta Sans typography—uniting onboarding, phone/password authentication, nearby restaurant discovery, cuisine exploration, dish quantity selection, map-based order tracking, and profile management into one clean, everyday mobile experience.",
@@ -480,7 +502,7 @@ export const projects: Project[] = [
           { name: "Dark Typography", hex: "#1A1A1A" },
           { name: "Soft Pink", hex: "#FFE4E8" },
         ],
-        specimenImage: "/images/projects/food-delivery-design-system.svg",
+        specimenImage: "/images/projects/food-delivery-design-system.jpg",
       },
       hiFiScreens: [
         "Onboarding & Authentication — Friendly illustration intro, email auth, password reset, and OTP phone verification.",
@@ -518,20 +540,21 @@ export const projects: Project[] = [
     tags: ["Corporate Website", "Dark Navy & Blue-Purple", "Manrope Typography", "Lead Generation"],
     tools: ["Figma", "Manrope Design System", "HTML / CSS"],
     featured: true,
-    color: "#c8ff00",
+    color: "#9e866e",
     coverImage: "/images/projects/it-company-cover.jpg",
     galleryImages: [
       {
-        src: "/images/projects/it-company-screen-1.svg",
+        src: "/images/projects/it-company-screen-1.png",
         label: "Website View 01",
         caption: "Hero Positioning, Partner Logos & Technology Stack Showcase",
       },
       {
-        src: "/images/projects/it-company-screen-2.svg",
+        src: "/images/projects/it-company-screen-2.png",
         label: "Website View 02",
         caption: "Why Choose Us, Services, Testimonials & Inquiry Form",
       },
     ],
+    previewType: "it-company",
     caseStudy: {
       overview:
         "The IT Company Website is a modern corporate website designed in a Dark Navy (#101622), White (#FFFFFF), and Blue-Purple (#4641FF to #7E7BFE) visual system with Manrope typography. It presents a full suite of IT solutions, technical capabilities, featured projects, and an integrated inquiry form through structured dark/light section contrast and intuitive navigation.",
@@ -586,7 +609,7 @@ export const projects: Project[] = [
           { name: "Light Blue", hex: "#F1F8FF" },
           { name: "Pure White", hex: "#FFFFFF" },
         ],
-        specimenImage: "/images/projects/it-company-design-system.svg",
+        specimenImage: "/images/projects/it-company-design-system.jpg",
       },
       hiFiScreens: [
         "Hero, Partner Ecosystem & Tech Stack — Dark Navy (#101622) showcase highlighting iOS, Android, Flutter & React Native.",
@@ -622,20 +645,21 @@ export const projects: Project[] = [
     tags: ["Corporate Website", "Dark Charcoal & Cyan", "Montserrat Typography", "Lead Generation"],
     tools: ["Figma", "Montserrat Design System", "HTML / CSS"],
     featured: true,
-    color: "#c8ff00",
+    color: "#9e866e",
     coverImage: "/images/projects/cyber-security-cover.jpg",
     galleryImages: [
       {
-        src: "/images/projects/cyber-security-screen-1.svg",
+        src: "/images/projects/cyber-security-screen-1.png",
         label: "Landing View 01",
         caption: "Hero Shield Showcase, About Us & Core Cyber Services",
       },
       {
-        src: "/images/projects/cyber-security-screen-2.svg",
+        src: "/images/projects/cyber-security-screen-2.png",
         label: "Landing View 02",
         caption: "Key Service Features, Pricing Plans ($99–$399) & Consult CTA",
       },
     ],
+    previewType: "cyber-security",
     caseStudy: {
       overview:
         "The Cyber Security Company Landing Page (TechDefenders) is a modern corporate website concept designed in a Dark Charcoal (#171717), Electric Blue (#1266C3), and Cyber Cyan (#00AFCB) visual direction using Montserrat typography. It presents Penetration Testing, Network Security, Incident Response and Recovery, four key service features, transparent pricing plans ($99–$399), testimonials, and direct consultation inquiries.",
@@ -690,7 +714,7 @@ export const projects: Project[] = [
           { name: "Cyber Cyan CTA", hex: "#00AFCB" },
           { name: "Pure White", hex: "#FFFFFF" },
         ],
-        specimenImage: "/images/projects/cyber-security-design-system.svg",
+        specimenImage: "/images/projects/cyber-security-design-system.jpg",
       },
       hiFiScreens: [
         "Hero & About Us — TechDefenders header, 'Is Your Online Business Secure?' headline, shield graphic & Book a Consult (#1266C3).",
@@ -730,16 +754,17 @@ export const projects: Project[] = [
     coverImage: "/images/projects/ui-agency-cover.jpg",
     galleryImages: [
       {
-        src: "/images/projects/ui-agency-screen-1.svg",
+        src: "/images/projects/ui-agency-screen-1.png",
         label: "Landing View 01",
         caption: "Hero Section, Agency Statistics (8200+ Projects) & Six What We Offer Cards",
       },
       {
-        src: "/images/projects/ui-agency-screen-2.svg",
+        src: "/images/projects/ui-agency-screen-2.png",
         label: "Landing View 02",
         caption: "Portfolio (EAU STUDIO & GOOD MOOD), Team, Testimonials & Contact Form",
       },
     ],
+    previewType: "ui-agency",
     caseStudy: {
       overview:
         "The Digital Agency Landing Page (Brand: DREAM) is a modern corporate website / landing page concept designed to present a creative agency's digital capabilities, services, portfolio, and team expertise. Focusing on helping businesses establish their online presence, build brand identity, and grow through strategic digital solutions, the web experience pairs Inter typography with a Blue, White & Soft Neutral color palette across service presentations, creative showcases, team introductions, client testimonials, and lead generation.",
@@ -796,7 +821,7 @@ export const projects: Project[] = [
           { name: "Soft Lavender Gray", hex: "#E1E5F5" },
           { name: "Slate Gray", hex: "#6B7A8D" },
         ],
-        specimenImage: "/images/projects/ui-agency-design-system.svg",
+        specimenImage: "/images/projects/ui-agency-design-system.jpg",
       },
       hiFiScreens: [
         "Hero & Agency Statistics — 'Digital Solutions Tailored for Your Growth.' intro, Let's Talk CTA, team photography, and 4-metric stats bar.",
@@ -834,20 +859,21 @@ export const projects: Project[] = [
     tags: ["Web Application", "Dark & Purple", "Inter & Lato", "Spotify & BookMyShow"],
     tools: ["Figma", "Inter & Lato", "Design System"],
     featured: true,
-    color: "#7b5ea7",
-    coverImage: "/images/projects/music-event-cover.svg",
+    color: "#6b6e70",
+    coverImage: "/images/projects/music-event-cover.jpg",
     galleryImages: [
       {
-        src: "/images/projects/music-event-screen-1.svg",
+        src: "/images/projects/music-event-screen-1.png",
         label: "Platform UI 01",
         caption: "Personalized Music Discovery, Playlists & Persistent Player",
       },
       {
-        src: "/images/projects/music-event-screen-2.svg",
+        src: "/images/projects/music-event-screen-2.png",
         label: "Platform UI 02",
         caption: "Live Concert Discovery, Ticket Selection & My Bookings",
       },
     ],
+    previewType: "music-event",
     caseStudy: {
       overview:
         "The Music & Event Booking Platform is a responsive digital entertainment platform bringing music streaming and live event booking together in one unified experience. Inspired by Spotify for music discovery and BookMyShow for live event booking, the mobile-first Dark & Purple concept connects digital listening with real-world entertainment across web and mobile using Inter and Lato typography.",
@@ -904,7 +930,7 @@ export const projects: Project[] = [
           { name: "Laser Red", hex: "#C00020" },
           { name: "Smooth White", hex: "#FFFED9" },
         ],
-        specimenImage: "/images/projects/music-event-design-system.svg",
+        specimenImage: "/images/projects/music-event-design-system.jpg",
       },
       hiFiScreens: [
         "Personalized Music Discovery & Explore — Recommendations, trending tracks, artists, albums, and genres styled in Beam Purple and dark charcoal surfaces.",
@@ -929,15 +955,15 @@ export function getProjectBySlug(slug: string): Project | undefined {
 }
 
 export function getCaseStudyProjects(): Project[] {
-  return projects;
+  return projects.filter((p) => p.hasDetailPage !== false);
 }
 
 export function getCaseStudyBySlug(slug: string): Project | undefined {
-  return getProjectBySlug(slug);
+  return projects.find((p) => p.slug === slug && p.hasDetailPage !== false);
 }
 
 export function getFeaturedProjects(): Project[] {
-  return projects.filter((p) => p.featured);
+  return projects.filter((p) => p.featured && p.hasDetailPage !== false);
 }
 
 export function getProjectsByCategory(category: ProjectCategory): Project[] {

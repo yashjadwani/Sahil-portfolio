@@ -1,24 +1,35 @@
 "use client";
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import Magnetic from "@/components/ui/Magnetic";
 import { profile } from "@/lib/data/profile";
 
+const SIGNATURE = "SAHIL JADWANI";
+
 const footerLinks = [
-  { label: "Home", href: "/" },
-  { label: "Work", href: "/work" },
-  { label: "About", href: "/about" },
-  { label: "Experience", href: "/experience" },
-  { label: "Contact", href: "/contact" },
+  { label: "Home", href: "#top" },
+  { label: "Work", href: "#work" },
+  { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export default function Footer() {
   const [copied, setCopied] = useState(false);
   const [year, setYear] = useState(2026);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   useEffect(() => {
     setYear(new Date().getFullYear());
   }, []);
+
+  const getLetterOffset = (idx: number) => {
+    if (hoveredIdx === null) return 0;
+    const dist = Math.abs(idx - hoveredIdx);
+    if (dist === 0) return -12;
+    if (dist === 1) return -7;
+    if (dist === 2) return -3;
+    return 0;
+  };
 
   const copyEmail = () => {
     navigator.clipboard?.writeText(profile.email);
@@ -39,7 +50,7 @@ export default function Footer() {
                 </span>
               </div>
               <div>
-                <span className="font-display font-bold text-ink text-lg block leading-none transition-all duration-300">
+                <span className="font-display font-bold text-ink text-lg block leading-none transition-all duration-300 hover:drop-shadow-[0_0_8px_color-mix(in srgb, var(--color-accent) 22%, transparent)]">
                   {profile.name}
                 </span>
                 <span className="text-[11px] font-mono text-muted">{profile.title}</span>
@@ -64,12 +75,12 @@ export default function Footer() {
             <ul className="grid grid-cols-2 md:grid-cols-1 gap-3">
               {footerLinks.map((l) => (
                 <li key={l.href}>
-                  <Link
+                  <a
                     href={l.href}
                     className="text-sm text-secondary hover:text-accent transition-colors font-body link-underline"
                   >
                     {l.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -80,46 +91,99 @@ export default function Footer() {
             <h4 className="font-mono text-[11px] text-muted tracking-widest uppercase mb-5">
               Connect
             </h4>
-            <div className="flex flex-wrap items-center gap-3 mb-6">
-              <a
-                href={`mailto:${profile.email}`}
-                className="font-display font-semibold text-base text-ink hover:text-accent transition-colors"
-              >
-                {profile.email}
-              </a>
-              <Magnetic strength={0.18}>
-                <button
-                  type="button"
-                  onClick={copyEmail}
-                  data-cursor-label="COPY"
-                  className="text-[11px] font-mono px-2.5 py-1 rounded-full border border-line text-secondary hover:border-accent hover:text-accent transition-colors"
+            <div className="space-y-3 mb-6">
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="font-display font-semibold text-base text-ink hover:text-accent transition-colors"
                 >
-                  {copied ? "Copied ✓" : "Copy"}
-                </button>
-              </Magnetic>
+                  {profile.email}
+                </a>
+                <Magnetic strength={0.18}>
+                  <button
+                    type="button"
+                    onClick={copyEmail}
+                    data-cursor-label="COPY"
+                    className="text-[11px] font-mono px-2.5 py-1 rounded-full border border-line text-secondary hover:border-accent hover:text-accent transition-colors"
+                  >
+                    {copied ? "Copied ✓" : "Copy"}
+                  </button>
+                </Magnetic>
+              </div>
+
+              <div>
+                <a
+                  href={profile.phoneHref}
+                  className="inline-flex items-center gap-2 font-mono text-sm text-secondary hover:text-accent transition-colors"
+                >
+                  <span>Call / WhatsApp:</span>
+                  <span className="text-ink hover:text-accent">
+                    {profile.phone}
+                  </span>
+                </a>
+              </div>
             </div>
 
             <div className="flex flex-wrap gap-3">
-              {profile.socials.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  className="text-xs text-secondary border border-line bg-surface px-3.5 py-1.5 rounded-full hover:border-accent hover:text-accent transition-colors font-body"
-                >
-                  {s.label} ↗
-                </a>
-              ))}
+              {profile.socials.map((s) => {
+                const isExternal = s.href.startsWith("http");
+                const cls =
+                  "text-xs text-secondary border border-line bg-surface px-3.5 py-1.5 rounded-full hover:border-accent hover:text-accent transition-colors font-body";
+                return (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? "noopener noreferrer" : undefined}
+                    className={cls}
+                  >
+                    {s.label} ↗
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>
 
-        {/* Oversized Signature */}
-        <div className="relative py-10 md:py-14 border-b border-line select-none overflow-hidden group">
-          <p className="relative z-10 font-display font-bold text-[10.5vw] md:text-[8.2vw] leading-[0.9] tracking-tighter text-center whitespace-nowrap transition-colors duration-500 text-line-strong group-hover:text-ink/90">
-            SAHIL{" "}
-            <span className="text-line-strong group-hover:text-accent transition-colors duration-500">
-              JADWANI
-            </span>
+        {/* Oversized Vertical-Gradient & Pointer-Lift Signature */}
+        <div
+          onMouseLeave={() => setHoveredIdx(null)}
+          className="relative py-12 md:py-16 border-b border-line select-none overflow-hidden group cursor-pointer"
+        >
+          {/* Ambient vertical backdrop glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+          >
+            <div className="w-[65%] h-20 rounded-full bg-gradient-to-b from-accent/14 via-accent/8 to-transparent blur-[64px] opacity-65 group-hover:opacity-100 transition-opacity duration-500" />
+          </div>
+
+          <p
+            aria-label={SIGNATURE}
+            className="relative z-10 font-display font-bold text-[10.5vw] md:text-[8.2vw] leading-[0.95] tracking-tighter text-center whitespace-nowrap flex items-center justify-center"
+          >
+            {SIGNATURE.split("").map((char, idx) =>
+              char === " " ? (
+                <span key={idx} aria-hidden="true" className="inline-block w-[0.26em]" />
+              ) : (
+                <span
+                  key={idx}
+                  aria-hidden="true"
+                  onMouseEnter={() => setHoveredIdx(idx)}
+                  style={{
+                    transform: `translateY(${getLetterOffset(idx)}px)`,
+                    backgroundImage:
+                      "linear-gradient(to bottom, var(--color-ink) 0%, var(--color-accent) 54%, var(--color-line) 100%)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text",
+                  }}
+                  className="inline-block transition-transform duration-300 ease-out will-change-transform"
+                >
+                  {char}
+                </span>
+              )
+            )}
           </p>
         </div>
 

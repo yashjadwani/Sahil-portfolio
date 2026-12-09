@@ -1,11 +1,19 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
-import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { Download } from "lucide-react";
 import { fadeInUp, wordReveal } from "@/lib/animations";
 import Magnetic from "@/components/ui/Magnetic";
+import AnimatedGridBeams from "@/components/ui/AnimatedGridBeams";
 import { profile } from "@/lib/data/profile";
+import { projects, projectCategories } from "@/lib/data/projects";
+
+const typingRoles = [
+  "UI/UX Designer",
+  "Product Designer",
+  "Web & Mobile Experiences",
+  "Brand & Design Systems",
+];
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -13,12 +21,17 @@ export default function Hero() {
   const [showGuides, setShowGuides] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const [ready, setReady] = useState(false);
+  const [roleIdx, setRoleIdx] = useState(0);
+  const [typedChars, setTypedChars] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     if (
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       (window as unknown as { __sjPreloaderDone?: boolean }).__sjPreloaderDone
     ) {
+      // Preloader completion arrives through a window event after mount.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setReady(true);
       return;
     }
@@ -30,6 +43,41 @@ export default function Hero() {
       clearTimeout(fallback);
     };
   }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      // Static role for reduced-motion visitors; the typewriter is skipped.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setTypedChars(typingRoles[0].length);
+      return;
+    }
+
+    const currentRole = typingRoles[roleIdx];
+    let delay = isDeleting ? 38 : 68;
+
+    if (!isDeleting && typedChars === currentRole.length) {
+      delay = 1400;
+    } else if (isDeleting && typedChars === 0) {
+      delay = 260;
+    }
+
+    const timer = setTimeout(() => {
+      if (!isDeleting && typedChars < currentRole.length) {
+        setTypedChars((c) => c + 1);
+      } else if (!isDeleting && typedChars === currentRole.length) {
+        setIsDeleting(true);
+      } else if (isDeleting && typedChars > 0) {
+        setTypedChars((c) => c - 1);
+      } else {
+        setIsDeleting(false);
+        setRoleIdx((i) => (i + 1) % typingRoles.length);
+      }
+    }, delay);
+
+    return () => clearTimeout(timer);
+  }, [ready, roleIdx, typedChars, isDeleting]);
 
   const show = ready && isInView;
 
@@ -45,8 +93,11 @@ export default function Hero() {
       ref={heroRef}
       className="relative min-h-screen flex flex-col justify-between pt-24 md:pt-28 pb-10 overflow-hidden bg-canvas"
     >
+      {/* Animated Grid Glow Beams */}
+      <AnimatedGridBeams />
+
       {/* Ambient edge vignette */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,var(--color-canvas)_95%)] z-[1]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,#141413_92%)] z-[1]" />
 
       {/* Main Aligned Grid */}
       <div className="container-editorial relative z-10 flex-1 flex items-center py-6 lg:py-10">
@@ -57,11 +108,19 @@ export default function Hero() {
               initial={{ opacity: 0, x: -24 }}
               animate={show ? { opacity: 1, x: 0 } : { opacity: 0, x: -24 }}
               transition={{ duration: 0.6, delay: 0.05, ease: [0.19, 1, 0.22, 1] }}
-              className="flex items-center gap-3 mb-6"
+              className="flex flex-wrap items-center gap-2.5 mb-6 min-h-[24px]"
             >
               <span className="inline-block w-8 h-px bg-accent" />
-              <span className="text-secondary font-mono text-xs tracking-widest uppercase">
+              <span className="text-accent font-mono text-xs tracking-widest uppercase">
                 Hello, I&apos;m {profile.name}
+              </span>
+              <span className="text-muted font-mono text-xs">—</span>
+              <span className="inline-flex items-center font-mono text-xs tracking-wider uppercase text-ink">
+                <span>{typingRoles[roleIdx].slice(0, typedChars)}</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block w-[2px] h-3.5 bg-accent ml-1 animate-pulse"
+                />
               </span>
             </motion.div>
 
@@ -84,7 +143,7 @@ export default function Hero() {
                   variants={wordReveal}
                   initial="hidden"
                   animate={show ? "visible" : "hidden"}
-                  className="block font-display font-bold text-5xl sm:text-6xl md:text-7xl xl:text-[5.5rem] leading-[0.94] tracking-tight text-highlight"
+                  className="block font-display font-bold text-5xl sm:text-6xl md:text-7xl xl:text-[5.5rem] leading-[0.94] tracking-tight text-gradient-lime"
                 >
                   DIGITAL
                 </motion.span>
@@ -152,12 +211,12 @@ export default function Hero() {
                 </a>
               </Magnetic>
               <Magnetic strength={0.22} className="w-full sm:w-auto">
-                <Link
-                  href="/contact"
+                <a
+                  href="#contact"
                   className="w-full sm:w-auto justify-center inline-flex items-center gap-3 border border-line-strong bg-surface text-ink font-display font-semibold px-7 py-4 rounded-full text-sm hover:border-accent hover:text-accent transition-colors duration-300"
                 >
                   Let&apos;s Talk
-                </Link>
+                </a>
               </Magnetic>
             </motion.div>
           </div>
@@ -178,6 +237,15 @@ export default function Hero() {
               data-cursor-label="DESIGNER"
               className="relative h-[370px] sm:h-[450px] lg:h-[520px] w-full rounded-3xl border border-line bg-surface overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.7)]"
             >
+              {/* Radial Glow Behind Character */}
+              <div
+                className="absolute inset-0 z-[1] pointer-events-none"
+                style={{
+                  background:
+                    "radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--color-accent) 12%, transparent), color-mix(in srgb, var(--color-muted) 8%, transparent) 45%, transparent 72%)",
+                }}
+              />
+
               {/* Character Portrait */}
               <img
                 src={profile.portraitImage}
@@ -207,7 +275,7 @@ export default function Hero() {
                   <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
                   {profile.initials} / STUDIO
                 </span>
-                <span className="text-[10px] font-mono text-secondary bg-canvas/80 backdrop-blur-sm border border-line px-3 py-1 rounded-full">
+                <span className="text-[10px] font-mono text-accent bg-canvas/80 backdrop-blur-sm border border-line px-3 py-1 rounded-full">
                   UI/UX LEAD
                 </span>
               </div>
@@ -256,8 +324,8 @@ export default function Hero() {
           <span>SCROLL TO EXPLORE</span>
         </div>
         <div className="hidden sm:flex items-center gap-6 text-xs font-mono text-muted">
-          <span>08 CASE STUDIES</span>
-          <span>UI/UX &amp; DESIGN SYSTEMS</span>
+          <span>{String(projects.length).padStart(2, "0")} PROJECTS</span>
+          <span>{String(projectCategories.length).padStart(2, "0")} CATEGORIES</span>
         </div>
       </div>
 

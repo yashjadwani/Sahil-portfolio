@@ -3,8 +3,15 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  // Transpile Three.js and R3F packages for Next.js
-  transpilePackages: ["three", "@react-three/fiber", "@react-three/drei"],
+  async redirects() {
+    return [
+      { source: "/work", destination: "/#work", permanent: true },
+      { source: "/work/:slug", destination: "/#work/:slug", permanent: true },
+      { source: "/about", destination: "/#about", permanent: true },
+      { source: "/experience", destination: "/#experience", permanent: true },
+      { source: "/contact", destination: "/#contact", permanent: true },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

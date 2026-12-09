@@ -7,8 +7,8 @@ import { profile } from "@/lib/data/profile";
 import Magnetic from "@/components/ui/Magnetic";
 
 const typeColors: Record<string, string> = {
-  "Full-time": "text-secondary border-line-strong",
-  Freelance: "text-muted border-line",
+  "Full-time": "text-accent border-accent/30",
+  Freelance: "text-muted border-muted/30",
   Contract: "text-ink border-line-strong",
   Internship: "text-secondary border-line",
 };
@@ -22,7 +22,7 @@ export default function ExperiencePageClient() {
   const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <div className="pt-24 md:pt-28 bg-canvas min-h-screen">
+    <section id="experience" className="scroll-mt-24 bg-canvas">
       {/* Header */}
       <section className="pt-8 pb-16 border-b border-line">
         <div className="container-editorial flex flex-col md:flex-row md:items-end justify-between gap-8">
@@ -30,7 +30,7 @@ export default function ExperiencePageClient() {
             <motion.p
               initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
-              className="text-secondary font-mono text-xs tracking-widest uppercase mb-4"
+              className="text-accent font-mono text-xs tracking-widest uppercase mb-4"
             >
               Professional Experience
             </motion.p>
@@ -41,7 +41,7 @@ export default function ExperiencePageClient() {
               className="font-display font-bold text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-ink leading-[0.95] tracking-tight mb-6"
             >
               Career{" "}
-              <span className="text-highlight">Timeline.</span>
+              <span className="text-gradient-lime">Timeline.</span>
             </motion.h1>
             <p className="text-secondary text-base md:text-lg font-body max-w-2xl leading-relaxed">
               A visual record of product design roles, design systems leadership, and creative
@@ -102,8 +102,8 @@ export default function ExperiencePageClient() {
 
                   {/* Right card column: strictly starts 40px right of x=210px */}
                   <div className="md:flex-1 md:pl-10">
-                    <div className="bg-surface border border-line hover:border-line-strong rounded-2xl p-6 md:p-8 transition-colors">
-                      <p className="text-secondary text-xs font-mono uppercase tracking-widest mb-2">
+                    <div className="bg-surface border border-line hover:border-line rounded-2xl p-6 md:p-8 transition-colors">
+                      <p className="text-accent text-xs font-mono uppercase tracking-widest mb-2">
                         {item.company}
                       </p>
                       <h2 className="font-display font-bold text-2xl md:text-3xl text-ink mb-3">
@@ -120,7 +120,7 @@ export default function ExperiencePageClient() {
                         <ul className="space-y-2">
                           {item.responsibilities.map((r, j) => (
                             <li key={j} className="flex items-start gap-3 text-sm text-secondary font-body">
-                              <span className="text-muted mt-0.5 flex-shrink-0">▸</span>
+                              <span className="text-accent mt-0.5 flex-shrink-0">▸</span>
                               <span>{r}</span>
                             </li>
                           ))}
@@ -129,13 +129,13 @@ export default function ExperiencePageClient() {
 
                       {item.achievements.length > 0 && (
                         <div className="mb-6 bg-surface border border-line rounded-xl p-4">
-                          <p className="text-[11px] font-mono text-secondary uppercase tracking-widest mb-2">
+                          <p className="text-[11px] font-mono text-accent uppercase tracking-widest mb-2">
                             Outcomes &amp; Highlights
                           </p>
                           <ul className="space-y-1.5">
                             {item.achievements.map((a, j) => (
                               <li key={j} className="flex items-start gap-2.5 text-sm text-ink/80 font-body">
-                                <span className="text-muted mt-0.5 flex-shrink-0">★</span>
+                                <span className="text-accent mt-0.5 flex-shrink-0">★</span>
                                 <span>{a}</span>
                               </li>
                             ))}
@@ -160,30 +160,27 @@ export default function ExperiencePageClient() {
             </div>
           </div>
 
-          {/* Bottom Resume Banner */}
+          {/* Bottom Collaboration Banner */}
           <div className="mt-16 rounded-2xl bg-surface border border-line p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
-              <p className="text-xs font-mono text-secondary uppercase tracking-widest mb-2">
-                Curriculum Vitae
+              <p className="text-xs font-mono text-accent uppercase tracking-widest mb-2">
+                Next Step
               </p>
               <h3 className="font-display font-bold text-xl md:text-2xl text-ink">
-                Need an offline copy of my experience?
+                Want to discuss a product design role or project?
               </h3>
             </div>
             <Magnetic strength={0.2}>
               <a
-                href={profile.resumeUrl}
-                download="Sahil-Harish-Jadwani-Resume.pdf"
-                data-cursor-label="PDF"
-                className="group inline-flex items-center gap-3 bg-accent text-accent-ink font-display font-bold px-7 py-4 rounded-full text-sm tracking-wide hover:bg-accent-hover transition-colors flex-shrink-0"
+                href="#contact"
+                className="group inline-flex items-center gap-3 border border-line bg-surface text-ink font-display font-bold px-7 py-4 rounded-full text-sm tracking-wide hover:border-accent hover:text-accent transition-colors flex-shrink-0"
               >
-                <Download className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-                <span>Download Resume</span>
+                <span>Get in Touch →</span>
               </a>
             </Magnetic>
           </div>
         </div>
       </section>
-    </div>
+    </section>
   );
 }

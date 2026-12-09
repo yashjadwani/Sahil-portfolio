@@ -52,6 +52,7 @@ export default function ContactPageClient() {
   const [needsActivation, setNeedsActivation] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
   const [istClock, setIstClock] = useState("");
 
   useEffect(() => {
@@ -74,6 +75,12 @@ export default function ContactPageClient() {
     navigator.clipboard?.writeText(profile.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const copyPhone = () => {
+    navigator.clipboard?.writeText(profile.phone);
+    setCopiedPhone(true);
+    setTimeout(() => setCopiedPhone(false), 2000);
   };
 
   const buildMailtoHref = () => {
@@ -133,14 +140,15 @@ export default function ContactPageClient() {
   };
 
   return (
-    <div className="pt-24 md:pt-28 bg-canvas min-h-screen">
+    <section id="contact" className="scroll-mt-24 bg-canvas">
+      {/* Hero */}
       {/* Header */}
       <section className="pt-8 pb-16 border-b border-line">
         <div className="container-editorial">
           <motion.p
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
-            className="text-secondary font-mono text-xs tracking-widest uppercase mb-4"
+            className="text-accent font-mono text-xs tracking-widest uppercase mb-4"
           >
             Get in Touch
           </motion.p>
@@ -151,7 +159,7 @@ export default function ContactPageClient() {
             className="font-display font-bold text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-ink leading-[0.95] tracking-tight mb-6"
           >
             Let&apos;s Create{" "}
-            <span className="text-highlight">
+            <span className="text-gradient-lime">
               Together.
             </span>
           </motion.h1>
@@ -170,27 +178,53 @@ export default function ContactPageClient() {
         <div className="container-editorial grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Sidebar */}
           <div className="lg:col-span-5 space-y-8">
-            <div className="bg-surface border border-line rounded-2xl p-6 space-y-4">
-              <p className="text-[11px] font-mono text-muted uppercase tracking-widest">
-                Direct Email
-              </p>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="font-display font-bold text-base sm:text-lg text-ink hover:text-accent transition-colors break-all"
-                >
-                  {profile.email}
-                </a>
-                <Magnetic strength={0.18}>
-                  <button
-                    type="button"
-                    onClick={copyEmail}
-                    data-cursor-label="COPY"
-                    className="text-xs font-mono px-3.5 py-1.5 rounded-full border border-line text-secondary hover:border-accent hover:text-accent transition-colors"
+            <div className="bg-surface border border-line rounded-2xl p-6 space-y-5">
+              <div className="space-y-3">
+                <p className="text-[11px] font-mono text-muted uppercase tracking-widest">
+                  Direct Email
+                </p>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="font-display font-bold text-base sm:text-lg text-ink hover:text-accent transition-colors break-all"
                   >
-                    {copied ? "Copied ✓" : "Copy Email"}
-                  </button>
-                </Magnetic>
+                    {profile.email}
+                  </a>
+                  <Magnetic strength={0.18}>
+                    <button
+                      type="button"
+                      onClick={copyEmail}
+                      data-cursor-label="COPY"
+                      className="text-xs font-mono px-3.5 py-1.5 rounded-full border border-line text-secondary hover:border-accent hover:text-accent transition-colors"
+                    >
+                      {copied ? "Copied ✓" : "Copy Email"}
+                    </button>
+                  </Magnetic>
+                </div>
+              </div>
+
+              <div className="pt-5 border-t border-line space-y-3">
+                <p className="text-[11px] font-mono text-muted uppercase tracking-widest">
+                  Phone / WhatsApp
+                </p>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <a
+                    href={profile.phoneHref}
+                    className="font-display font-bold text-base sm:text-lg text-ink hover:text-accent transition-colors"
+                  >
+                    {profile.phone}
+                  </a>
+                  <Magnetic strength={0.18}>
+                    <button
+                      type="button"
+                      onClick={copyPhone}
+                      data-cursor-label="COPY"
+                      className="text-xs font-mono px-3.5 py-1.5 rounded-full border border-line text-secondary hover:border-accent hover:text-accent transition-colors"
+                    >
+                      {copiedPhone ? "Copied ✓" : "Copy Number"}
+                    </button>
+                  </Magnetic>
+                </div>
               </div>
             </div>
 
@@ -199,27 +233,38 @@ export default function ContactPageClient() {
                 Social Channels
               </p>
               <div className="divide-y divide-line">
-                {profile.socials.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    className="group flex items-center justify-between py-3.5 first:pt-0 last:pb-0"
-                  >
-                    <span className="font-display font-semibold text-ink group-hover:text-accent transition-colors">
-                      {s.label}
-                    </span>
-                    <span className="text-xs font-mono text-muted group-hover:text-accent transition-colors">
-                      {s.hint} ↗
-                    </span>
-                  </a>
-                ))}
+                {profile.socials.map((s) => {
+                  const isExternal = s.href.startsWith("http");
+                  const cls =
+                    "group flex items-center justify-between py-3.5 first:pt-0 last:pb-0";
+                  const inner = (
+                    <>
+                      <span className="font-display font-semibold text-ink group-hover:text-accent transition-colors">
+                        {s.label}
+                      </span>
+                      <span className="text-xs font-mono text-muted group-hover:text-accent transition-colors">
+                        {s.hint} ↗
+                      </span>
+                    </>
+                  );
+                  return (
+                    <a
+                      key={s.label}
+                      href={s.href}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      className={cls}
+                    >
+                      {inner}
+                    </a>
+                  );
+                })}
               </div>
             </div>
 
             <div className="bg-surface border border-line rounded-2xl p-6 space-y-3.5">
               {[
                 { label: "Location", value: profile.location },
-                { label: "Phone", value: profile.phone },
                 { label: "Local Time", value: istClock ? `${istClock} IST` : "IST (UTC+5:30)" },
                 { label: "Response Window", value: "Within 24 hours" },
               ].map((item) => (
@@ -392,7 +437,7 @@ export default function ContactPageClient() {
           </div>
         </div>
       </section>
-    </div>
+    </section>
   );
 }
 

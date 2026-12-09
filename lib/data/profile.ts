@@ -13,8 +13,9 @@ export const profile = {
   availabilityLabel: "Available for freelance & full-time product design roles",
   availabilityShort: "Available for Projects",
   yearsExperience: "2.5+ Years",
-  projectsCount: "40+ Projects",
+  projectsCount: "20+ Projects",
   credentialBadge: "Google UX Certified",
+  certificateUrl: "https://lnkd.in/p/d8yPFhZr",
   portraitImage: "/images/sahil-portrait.jpg",
   portraitAlt: "Editorial studio portrait of Sahil Harish Jadwani, Product Designer & UI/UX Designer",
   resumeUrl: "/api/resume",
@@ -24,7 +25,8 @@ export const profile = {
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/sahil-jadwani/", handle: "/in/sahil-jadwani", hint: "Connect professionally" },
     { label: "Behance", href: "https://www.behance.net/sahiljadwani", handle: "/sahiljadwani", hint: "Full visual case studies" },
-    { label: "Instagram", href: "https://www.instagram.com/mr_.jadwani", handle: "@sahil.designs", hint: "Studio process & experiments" },
+    { label: "Dribbble", href: "https://dribbble.com/sahiljadwani", handle: "/sahiljadwani", hint: "UI shots & explorations" },
+    { label: "Instagram", href: "https://www.instagram.com/mr_.jadwani/", handle: "@sahil.designs", hint: "Studio process & experiments" },
   ],
   aboutIntro: [
     "I'm Sahil Harish Jadwani — a Product Designer and UI/UX Designer based in Vadodara, Gujarat with 2.5+ years of experience crafting intuitive web and mobile experiences for SaaS platforms, dashboards, and digital applications.",
@@ -32,7 +34,7 @@ export const profile = {
   ],
   journeyParagraphs: [
     "With a B.E. in Computer Engineering from A.D. Patel Institute of Technology (CGPA 7.68/10, First Class) and strong visual design craft, I bridge user needs and technical feasibility—working effectively alongside product managers, developers, and stakeholders.",
-    "At Uminber Designs (Dec 2023 – Jun 2025) and Equitysoft Technologies (Jul 2025 – Sept 2026) in Ahmedabad, I designed 40+ web, mobile, SaaS, dashboard, and brand identity projects—leading UX research, information architecture, journey maps, and reusable component systems.",
+    "At Uminber Designs (Dec 2023 – Jun 2025) and Equitysoft Technologies (Jul 2025 – Sept 2026) in Ahmedabad, I designed 20+ web, mobile, SaaS, dashboard, and brand identity projects—leading UX research, information architecture, journey maps, and reusable component systems.",
     "Completing the Google UX Design Professional Certificate grounded my workflow in user-centered principles and accessible responsive design, while AI-assisted tools like Figma AI and UX Pilot help me explore multiple directions rapidly before committing to high-fidelity execution.",
   ],
   education: [
@@ -47,6 +49,7 @@ export const profile = {
       institution: "Google | Coursera",
       credential: "Google UX Design Professional Certificate",
       year: "Cert.",
+      href: "https://lnkd.in/p/d8yPFhZr",
       description:
         "Completed end-to-end training in user-centered design principles, design thinking, UX research, information architecture, wireframing, prototyping, usability testing, and accessible responsive Figma UI.",
     },

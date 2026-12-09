@@ -1,24 +1,22 @@
 "use client";
 import { useState, useEffect } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { drawerVariants, staggerItem, staggerContainer } from "@/lib/animations";
 import Magnetic from "@/components/ui/Magnetic";
 import { profile } from "@/lib/data/profile";
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
-  { href: "/experience", label: "Experience" },
-  { href: "/contact", label: "Contact" },
+  { id: "top", label: "Home" },
+  { id: "work", label: "Work" },
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "contact", label: "Contact" },
 ];
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [istTime, setIstTime] = useState("");
-  const pathname = usePathname();
+  const [activeId, setActiveId] = useState("top");
 
   useEffect(() => {
     const updateClock = () => {
@@ -36,15 +34,35 @@ export default function Navigation() {
   }, []);
 
   useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [isOpen]);
+
+  // Scroll spy: mark the section currently occupying the viewport centre.
+  useEffect(() => {
+    const sections = navLinks
+      .map((link) => document.getElementById(link.id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveId(visible.target.id);
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: [0, 0.25, 0.5, 1] }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  const handleJump = () => setIsOpen(false);
 
   return (
     <>
@@ -56,9 +74,9 @@ export default function Navigation() {
         className="fixed top-5 md:top-6 left-6 md:left-10 z-[60]"
       >
         <Magnetic strength={0.2}>
-          <Link
-            href="/"
-            onClick={() => setIsOpen(false)}
+          <a
+            href="#top"
+            onClick={handleJump}
             className="group inline-flex items-center gap-3 rounded-full bg-surface/85 backdrop-blur-md border border-line hover:border-accent p-1.5 sm:pr-4 transition-colors shadow-[0_10px_35px_rgba(0,0,0,0.45)]"
           >
             <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
@@ -74,7 +92,7 @@ export default function Navigation() {
                 UI/UX Designer
               </span>
             </div>
-          </Link>
+          </a>
         </Magnetic>
       </motion.div>
 
@@ -126,7 +144,7 @@ export default function Navigation() {
                 className={`block w-4 h-[1.5px] origin-center transition-colors ${
                   isOpen
                     ? "bg-canvas"
-                    : "bg-ink group-hover:bg-accent"
+                    : "bg-accent-hover group-hover:bg-accent"
                 }`}
               />
               <motion.span
@@ -135,7 +153,7 @@ export default function Navigation() {
                 className={`block w-4 h-[1.5px] origin-center transition-colors ${
                   isOpen
                     ? "bg-canvas"
-                    : "bg-ink group-hover:bg-accent"
+                    : "bg-accent-hover group-hover:bg-accent"
                 }`}
               />
             </span>
@@ -153,8 +171,12 @@ export default function Navigation() {
             exit="closed"
             className="fixed inset-0 z-50 bg-canvas flex flex-col justify-between pt-24 pb-10 overflow-y-auto"
           >
+            <div className="absolute inset-0 opacity-5 pointer-events-none">
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full bg-accent blur-[200px]" />
+            </div>
+
             <div className="container-editorial relative z-10 flex-1 flex flex-col justify-center py-6">
-              {/* Primary Routes */}
+              {/* Sections */}
               <motion.ul
                 variants={staggerContainer}
                 initial="hidden"
@@ -162,14 +184,12 @@ export default function Navigation() {
                 className="w-full max-w-4xl divide-y divide-line"
               >
                 {navLinks.map((link, i) => {
-                  const active =
-                    pathname === link.href ||
-                    (link.href === "/work" && pathname.startsWith("/work/"));
+                  const active = activeId === link.id;
                   return (
-                    <motion.li key={link.href} variants={staggerItem}>
-                      <Link
-                        href={link.href}
-                        onClick={() => setIsOpen(false)}
+                    <motion.li key={link.id} variants={staggerItem}>
+                      <a
+                        href={`#${link.id}`}
+                        onClick={handleJump}
                         className={`group flex items-center justify-between py-4 md:py-5 ${
                           active ? "text-accent" : "text-ink"
                         }`}
@@ -185,7 +205,7 @@ export default function Navigation() {
                         <span className="text-accent text-2xl opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
                           →
                         </span>
-                      </Link>
+                      </a>
                     </motion.li>
                   );
                 })}
@@ -202,15 +222,20 @@ export default function Navigation() {
                 {profile.name} · Based in {profile.location} — {profile.availabilityShort}
               </p>
               <div className="flex gap-6">
-                {profile.socials.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    className="text-xs text-secondary hover:text-accent transition-colors font-body link-underline"
-                  >
-                    {s.label}
-                  </a>
-                ))}
+                {profile.socials.map((s) => {
+                  const isExternal = s.href.startsWith("http");
+                  return (
+                    <a
+                      key={s.label}
+                      href={s.href}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      className="text-xs text-secondary hover:text-accent transition-colors font-body link-underline"
+                    >
+                      {s.label}
+                    </a>
+                  );
+                })}
               </div>
             </motion.div>
           </motion.div>

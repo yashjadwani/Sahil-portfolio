@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 interface SpotlightCardProps {
   children: React.ReactNode;
   className?: string;
+  accentColor?: string;
   onClick?: () => void;
   cursorLabel?: string;
 }
@@ -11,6 +12,7 @@ interface SpotlightCardProps {
 export default function SpotlightCard({
   children,
   className = "",
+  accentColor = "color-mix(in srgb, var(--color-accent) 14%, transparent)",
   onClick,
   cursorLabel,
 }: SpotlightCardProps) {
@@ -41,7 +43,7 @@ export default function SpotlightCard({
         className="pointer-events-none absolute -inset-px transition-opacity duration-500"
         style={{
           opacity: hovered ? 1 : 0,
-          background: `radial-gradient(360px circle at ${coords.x}px ${coords.y}px, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 65%)`,
+          background: `radial-gradient(360px circle at ${coords.x}px ${coords.y}px, ${accentColor}, transparent 65%)`,
         }}
       />
       <div className="relative z-10 h-full">{children}</div>

@@ -30,15 +30,15 @@ const uxCraftTerms = [
 
 export default function Marquee() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const accentBandRef = useRef<HTMLDivElement>(null);
+  const limeBandRef = useRef<HTMLDivElement>(null);
   const darkBandRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      if (!sectionRef.current || !accentBandRef.current || !darkBandRef.current) return;
+      if (!sectionRef.current || !limeBandRef.current || !darkBandRef.current) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-      gsap.to(accentBandRef.current, {
+      gsap.to(limeBandRef.current, {
         xPercent: -6,
         ease: "none",
         scrollTrigger: {
@@ -69,6 +69,11 @@ export default function Marquee() {
       aria-label="UI/UX Design Disciplines"
       className="relative py-16 sm:py-20 md:py-28 overflow-hidden bg-canvas select-none pause-on-hover"
     >
+      {/* Subtle Ambient Center Glow */}
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+        <div className="w-[460px] h-28 bg-accent/[0.05] blur-[90px]" />
+      </div>
+
       <div className="relative h-32 sm:h-36 flex items-center justify-center">
         {/* Back Crossed Ribbon: Dark Graphite */}
         <div
@@ -87,9 +92,9 @@ export default function Marquee() {
           </div>
         </div>
 
-        {/* Front Crossed Ribbon: Accent */}
+        {/* Front Crossed Ribbon: Electric Lime */}
         <div
-          ref={accentBandRef}
+          ref={limeBandRef}
           className="absolute -left-16 -right-16 py-3 sm:py-3.5 md:py-4 bg-accent text-accent-ink -rotate-[4deg] sm:-rotate-[3.2deg] z-20 shadow-[0_14px_45px_rgba(0,0,0,0.75)]"
         >
           <div className="flex animate-marquee whitespace-nowrap">

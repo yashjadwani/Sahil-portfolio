@@ -1,6 +1,5 @@
 "use client";
 import { useState, useRef } from "react";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { LayoutGrid, List } from "lucide-react";
 import {
@@ -9,6 +8,8 @@ import {
   ProjectCategory,
 } from "@/lib/data/projects";
 import type { Project } from "@/lib/data/projects";
+import ProjectVisualPreview from "@/components/ui/ProjectVisualPreview";
+import { useCaseStudy } from "@/components/work/CaseStudyProvider";
 
 const categories: ProjectCategory[] = ["All", ...projectCategories];
 
@@ -33,7 +34,7 @@ export default function ProjectGrid() {
       <div className="flex flex-wrap items-center justify-between gap-4 pb-5 mb-14 border-b border-line">
         <nav
           aria-label="Project categories"
-          className="flex flex-wrap items-center gap-x-3.5 sm:gap-x-8 gap-y-3"
+          className="flex flex-wrap items-center gap-x-6 sm:gap-x-8 gap-y-3"
         >
           {categories.map((cat) => {
             const isSelected = active === cat;
@@ -42,8 +43,8 @@ export default function ProjectGrid() {
                 key={cat}
                 type="button"
                 onClick={() => setActive(cat)}
-                className={`relative whitespace-nowrap pb-2 text-[13px] sm:text-base font-display font-semibold tracking-tight transition-colors duration-200 ${
-                  isSelected ? "text-ink" : "text-muted hover:text-secondary"
+                className={`relative pb-2 text-sm sm:text-base font-display font-semibold tracking-tight transition-colors duration-200 ${
+                  isSelected ? "text-ink" : "text-muted hover:text-ink"
                 }`}
               >
                 <span>{cat}</span>
@@ -140,9 +141,7 @@ function DisciplineSection({
   onReset: () => void;
 }) {
   const pairItems =
-    items.length > 1
-      ? items.slice(0, items.length - (items.length % 2))
-      : [];
+    items.length > 1 ? items.slice(0, items.length - (items.length % 2)) : [];
   const trailingSingle =
     items.length % 2 === 1 ? items[items.length - 1] : null;
 
@@ -177,45 +176,47 @@ function DisciplineSection({
       </div>
 
       <div className="space-y-16 md:space-y-24">
-          {/* 2-Column Staggered Layout — Right Column Lifted Upwards */}
-          {pairItems.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-14 gap-y-14 md:gap-y-20 items-start">
-              {pairItems.map((project, i) => {
-                const isRightLifted = i % 2 === 1;
-                return (
-                  <StaggeredCaseCard
-                    key={project.id}
-                    project={project}
-                    index={i}
-                    lifted={isRightLifted}
-                  />
-                );
-              })}
-            </div>
-          )}
+        {/* 2-Column Staggered Layout — Right Column Lifted Upwards */}
+        {pairItems.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-14 gap-y-14 md:gap-y-20 items-start">
+            {pairItems.map((project, i) => {
+              const isRightLifted = i % 2 === 1;
+              return (
+                <StaggeredCaseCard
+                  key={project.id}
+                  project={project}
+                  index={i}
+                  lifted={isRightLifted}
+                />
+              );
+            })}
+          </div>
+        )}
 
-          {/* Clean Full-Width Horizontal Spotlight for Odd 3rd/1st Project */}
-          {trailingSingle && (
-            <PanoramicFeature
-              project={trailingSingle}
-              index={items.length - 1}
-              isSoleItem={items.length === 1}
-            />
-          )}
-        </div>
+        {/* Clean Full-Width Horizontal Spotlight for Odd 3rd/1st Project */}
+        {trailingSingle && (
+          <PanoramicFeature
+            project={trailingSingle}
+            index={items.length - 1}
+            isSoleItem={items.length === 1}
+          />
+        )}
+      </div>
     </section>
   );
 }
 
 function CoverArtwork({ project }: { project: Project }) {
-  if (!project.coverImage) return null;
-  return (
-    <img
-      src={project.coverImage}
-      alt={project.title}
-      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-    />
-  );
+  if (project.coverImage) {
+    return (
+      <img
+        src={project.coverImage}
+        alt={project.title}
+        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+      />
+    );
+  }
+  return <ProjectVisualPreview type={project.previewType} />;
 }
 
 function StaggeredCaseCard({
@@ -227,6 +228,7 @@ function StaggeredCaseCard({
   index: number;
   lifted: boolean;
 }) {
+  const { openCaseStudy } = useCaseStudy();
   return (
     <motion.article
       initial={{ opacity: 0, y: lifted ? 22 : 42 }}
@@ -240,16 +242,21 @@ function StaggeredCaseCard({
       whileHover={{ y: -8 }}
       className={`group relative ${lifted ? "md:mt-0" : "md:mt-16"}`}
     >
-      <Link
-        href={`/work/${project.slug}`}
+      <button
+        type="button"
+        onClick={() => openCaseStudy(project.slug)}
         data-cursor-label="CASE STUDY"
-        className="block space-y-5"
+        className="block w-full text-left space-y-5"
       >
         {/* Frameless Cover Artwork with Ambient Halo */}
         <div className="relative">
           <div
             aria-hidden="true"
-            className="pointer-events-none -inset-4 absolute rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-2xl bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-accent)_18%,transparent),transparent_72%)]"
+            className="pointer-events-none -inset-4 absolute rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-2xl"
+            style={{
+              background:
+                "radial-gradient(circle, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 72%)",
+            }}
           />
 
           <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-surface shadow-[0_20px_60px_rgba(0,0,0,0.55)]">
@@ -292,7 +299,7 @@ function StaggeredCaseCard({
             <span>{project.tools.slice(0, 2).join(" · ")}</span>
           </div>
         </div>
-      </Link>
+      </button>
     </motion.article>
   );
 }
@@ -306,6 +313,7 @@ function PanoramicFeature({
   index: number;
   isSoleItem: boolean;
 }) {
+  const { openCaseStudy } = useCaseStudy();
   return (
     <motion.article
       initial={{ opacity: 0, y: 34 }}
@@ -315,15 +323,16 @@ function PanoramicFeature({
       whileHover={{ y: -6 }}
       className="group relative"
     >
-      <Link
-        href={`/work/${project.slug}`}
+      <button
+        type="button"
+        onClick={() => openCaseStudy(project.slug)}
         data-cursor-label="CASE STUDY"
-        className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+        className="grid w-full grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center text-left"
       >
         <div className="lg:col-span-7 relative">
           <div
             aria-hidden="true"
-            className="pointer-events-none -inset-5 absolute rounded-3xl opacity-35 group-hover:opacity-100 transition-opacity duration-700 blur-3xl bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--color-accent)_16%,transparent),transparent_75%)]"
+            className="pointer-events-none -inset-5 absolute rounded-3xl opacity-35 group-hover:opacity-100 transition-opacity duration-700 blur-3xl bg-[radial-gradient(ellipse_at_center,color-mix(in srgb, var(--color-muted) 22%, transparent),color-mix(in srgb, var(--color-accent) 8%, transparent)_60%,transparent_80%)]"
           />
           <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-surface shadow-[0_24px_70px_rgba(0,0,0,0.6)]">
             <CoverArtwork project={project} />
@@ -364,12 +373,13 @@ function PanoramicFeature({
             </span>
           </div>
         </div>
-      </Link>
+      </button>
     </motion.article>
   );
 }
 
 function KineticIndexView({ items }: { items: Project[] }) {
+  const { openCaseStudy } = useCaseStudy();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [pointerY, setPointerY] = useState(0);
   const listRef = useRef<HTMLDivElement>(null);
@@ -431,7 +441,7 @@ function KineticIndexView({ items }: { items: Project[] }) {
                 {project.primaryCategory}
               </span>
               <span className="text-xs font-mono text-muted">{project.year}</span>
-              <span className="text-xs font-mono text-accent w-24 whitespace-nowrap text-right">
+              <span className="text-xs font-mono text-accent w-20 text-right">
                 Case Study →
               </span>
             </div>
@@ -444,9 +454,13 @@ function KineticIndexView({ items }: { items: Project[] }) {
             onMouseEnter={() => setHoveredId(project.id)}
             className="group relative transition-colors hover:bg-surface/60"
           >
-            <Link href={`/work/${project.slug}`} className="block">
+            <button
+              type="button"
+              onClick={() => openCaseStudy(project.slug)}
+              className="block w-full text-left"
+            >
               {rowContent}
-            </Link>
+            </button>
           </div>
         );
       })}
