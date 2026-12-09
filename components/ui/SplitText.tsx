@@ -49,11 +49,9 @@ export default function SplitText({
 
   return (
     <span ref={containerRef} className={`inline-block ${className}`}>
-      <span className="sr-only">{text}</span>
       {words.map((word, idx) => (
         <span
           key={`${word}-${idx}`}
-          aria-hidden="true"
           className="inline-block overflow-hidden align-bottom mr-[0.26em] last:mr-0"
         >
           <span className="split-word-inner inline-block">{word}</span>

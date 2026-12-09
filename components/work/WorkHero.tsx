@@ -26,7 +26,7 @@ export default function WorkHero() {
       </motion.p>
 
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <h1 className="font-display font-bold text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[6.25rem] text-ink leading-[0.92] tracking-tight">
+        <h2 className="font-display font-bold text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[6.25rem] text-ink leading-[0.92] tracking-tight">
           <SplitText text="Selected" />{" "}
           <motion.span
             initial={{ opacity: 0, y: 24 }}
@@ -36,7 +36,7 @@ export default function WorkHero() {
           >
             Work.
           </motion.span>
-        </h1>
+        </h2>
 
         <motion.p
           initial={{ opacity: 0, y: 14 }}

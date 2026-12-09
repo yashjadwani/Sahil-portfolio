@@ -10,6 +10,7 @@ import Footer from "@/components/layout/Footer";
 import CustomCursor from "@/components/layout/CustomCursor";
 import Preloader from "@/components/layout/Preloader";
 import ScrollProgress from "@/components/layout/ScrollProgress";
+import HashScroll from "@/components/layout/HashScroll";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -87,6 +88,7 @@ export default function RootLayout({
       >
         <Preloader />
         <ScrollProgress />
+        <HashScroll />
         <CustomCursor />
         <Navigation />
         <main className="min-h-screen">

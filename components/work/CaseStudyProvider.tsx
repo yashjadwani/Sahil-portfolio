@@ -82,8 +82,19 @@ export default function CaseStudyProvider({
   }, []);
 
   const closeCaseStudy = useCallback(() => {
+    const work = document.getElementById("work");
+    // A cold `/#work/<slug>` link opens the overlay with the page still at the
+    // top, so closing would strand the visitor above the grid.
+    const coldOpen = !!work && work.getBoundingClientRect().top > 200;
+
     window.history.pushState(null, "", "#work");
     setActiveSlug(null);
+
+    if (coldOpen) {
+      requestAnimationFrame(() =>
+        work?.scrollIntoView({ behavior: "instant", block: "start" })
+      );
+    }
   }, []);
 
   // Lock the page behind the overlay, close on Escape, and start each case

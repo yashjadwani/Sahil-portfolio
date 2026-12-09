@@ -962,10 +962,6 @@ export function getCaseStudyBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug && p.hasDetailPage !== false);
 }
 
-export function getFeaturedProjects(): Project[] {
-  return projects.filter((p) => p.featured && p.hasDetailPage !== false);
-}
-
 export function getProjectsByCategory(category: ProjectCategory): Project[] {
   if (category === "All") return projects;
   return projects.filter((p) => p.category.includes(category));

@@ -1,6 +1,5 @@
 import Hero from "@/components/home/Hero";
 import Marquee from "@/components/home/Marquee";
-import SelectedWork from "@/components/home/SelectedWork";
 import AboutPreview from "@/components/home/AboutPreview";
 import AboutDetails from "@/components/about/AboutDetails";
 import ExperiencePageClient from "@/components/experience/ExperiencePageClient";
@@ -15,7 +14,6 @@ export default function PortfolioPage() {
       <div id="top">
         <Hero />
         <Marquee />
-        <SelectedWork />
         <section id="work" className="scroll-mt-24 py-20 md:py-28">
           <div className="container-editorial">
             <WorkHero />
