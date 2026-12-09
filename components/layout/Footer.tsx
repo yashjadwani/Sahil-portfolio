@@ -159,9 +159,9 @@ export default function Footer() {
           </div>
 
           <p
-            aria-label={SIGNATURE}
             className="relative z-10 font-display font-bold text-[10.5vw] md:text-[8.2vw] leading-[0.95] tracking-tighter text-center whitespace-nowrap flex items-center justify-center"
           >
+            <span className="sr-only">{SIGNATURE}</span>
             {SIGNATURE.split("").map((char, idx) =>
               char === " " ? (
                 <span key={idx} aria-hidden="true" className="inline-block w-[0.26em]" />

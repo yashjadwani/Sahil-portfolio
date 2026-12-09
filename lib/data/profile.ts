@@ -25,7 +25,6 @@ export const profile = {
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/sahil-jadwani/", handle: "/in/sahil-jadwani", hint: "Connect professionally" },
     { label: "Behance", href: "https://www.behance.net/sahiljadwani", handle: "/sahiljadwani", hint: "Full visual case studies" },
-    { label: "Dribbble", href: "https://dribbble.com/sahiljadwani", handle: "/sahiljadwani", hint: "UI shots & explorations" },
     { label: "Instagram", href: "https://www.instagram.com/mr_.jadwani/", handle: "@sahil.designs", hint: "Studio process & experiments" },
   ],
   aboutIntro: [

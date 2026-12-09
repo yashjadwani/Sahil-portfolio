@@ -48,7 +48,8 @@ export default function SplitText({
   );
 
   return (
-    <span ref={containerRef} aria-label={text} className={`inline-block ${className}`}>
+    <span ref={containerRef} className={`inline-block ${className}`}>
+      <span className="sr-only">{text}</span>
       {words.map((word, idx) => (
         <span
           key={`${word}-${idx}`}

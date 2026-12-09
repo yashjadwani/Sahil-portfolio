@@ -59,7 +59,7 @@ export async function POST(request: Request) {
         "Content-Type": "application/json",
         Accept: "application/json",
         Origin: origin,
-        Referer: `${origin}/contact`,
+        Referer: `${origin}/`,
       },
       body: JSON.stringify({
         name,
